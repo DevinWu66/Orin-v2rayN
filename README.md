@@ -1,6 +1,28 @@
 # Orin-v2rayN v1.1.0
 
+**English** | [简体中文](README.zh-CN.md)
+
 > Orin-v2rayN is a simplified, modern desktop frontend for v2rayN with a clean dark UI, while keeping the original v2rayN backend, configuration, subscription, routing and core functionality.
+
+## Screenshots
+
+> Privacy note: node names, subscription/provider details, server addresses, exit IPs and geolocation shown in these documentation screenshots have been mosaicked or replaced with neutral privacy labels.
+
+### Dashboard
+
+![Orin-v2rayN dashboard with live IP purity score; node and location details are redacted](docs/screenshots/dashboard.png)
+
+### Embedded IP lookup
+
+![Orin-v2rayN embedded IP查询 page; IP addresses, access type and location are redacted](docs/screenshots/ip-lookup.png)
+
+### Proxy · node cards
+
+![Orin-v2rayN proxy page; node titles, server addresses and subscription name are mosaicked](docs/screenshots/profiles.png)
+
+### Settings
+
+![Orin-v2rayN settings hub with grouped controls; the sidebar node name is mosaicked](docs/screenshots/settings.png)
 
 ## What's new in v1.1.0
 
