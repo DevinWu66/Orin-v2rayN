@@ -1,6 +1,13 @@
-# Orin-v2rayN
+# Orin-v2rayN v1.1.0
 
 > Orin-v2rayN is a simplified, modern desktop frontend for v2rayN with a clean dark UI, while keeping the original v2rayN backend, configuration, subscription, routing and core functionality.
+
+## What's new in v1.1.0
+
+- Added an in-app **IP查询** page under Settings, powered by an embedded WebView2 view of [ip.net.coffee](https://ip.net.coffee/). Site links stay inside the app.
+- Dashboard now shows the current exit IP location with its flag and a live IP purity score from ip.net.coffee, refreshed on startup, node switches, core restarts and a 45-second timer. When the core is stopped, it reports the direct-network IP.
+- Refreshed the shared dark theme: consistent page margins and card spacing, aligned label columns, clearer type hierarchy and optically tuned vector icons.
+- Simplified page headers by removing explanatory subtitle copy.
 
 ## Highlights
 
@@ -12,7 +19,7 @@
 
 ## Build
 
-Requirements: Windows x64 and .NET 10 SDK.
+Requirements: Windows x64, .NET 10 SDK, and the Microsoft Edge WebView2 Runtime (preinstalled on Windows 11 and current Windows 10).
 
     git submodule update --init --recursive
     dotnet restore v2rayN/v2rayN.sln
@@ -26,7 +33,7 @@ The published v2rayN.exe is a Windows desktop application. Runtime cores are bun
 
 ## Credits
 
-Based on [2dust/v2rayN](https://github.com/2dust/v2rayN) (GPL-3.0). Orin-v2rayN contains a redesigned WPF frontend for v2rayN 7.25.6.
+Based on [2dust/v2rayN](https://github.com/2dust/v2rayN) (GPL-3.0). Orin-v2rayN contains a redesigned WPF frontend based on the v2rayN 7.25.6 codebase.
 
 ---
 

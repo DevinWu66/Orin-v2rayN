@@ -4,117 +4,313 @@
     xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
     xmlns:conv="clr-namespace:v2rayN.Converters"
     Background="Transparent" FontFamily="Microsoft YaHei UI, Segoe UI">
-  <UserControl.Resources><ResourceDictionary><ResourceDictionary.MergedDictionaries><ResourceDictionary Source="/Themes/FlClashTheme.xaml"/></ResourceDictionary.MergedDictionaries><conv:DelayColorConverter x:Key="DelayColor"/></ResourceDictionary></UserControl.Resources>
-  <ScrollViewer VerticalScrollBarVisibility="Hidden" HorizontalScrollBarVisibility="Disabled">
-    <StackPanel Margin="0,0,8,24">
-      <TextBlock Style="{StaticResource FlTitle}" Text="仪表盘"/>
+  <UserControl.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/Themes/FlClashTheme.xaml"/>
+      </ResourceDictionary.MergedDictionaries>
+      <conv:DelayColorConverter x:Key="DelayColor"/>
+    </ResourceDictionary>
+  </UserControl.Resources>
 
-      <Grid Height="218">
-        <Grid.ColumnDefinitions><ColumnDefinition Width="1.72*"/><ColumnDefinition Width="16"/><ColumnDefinition Width="1*"/><ColumnDefinition Width="16"/><ColumnDefinition Width="1*"/></Grid.ColumnDefinitions>
-        <Border Grid.Column="0" CornerRadius="24" BorderThickness="1" BorderBrush="#FF3A2B24" Padding="26,22">
-          <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,1"><GradientStop Color="#FF241B17" Offset="0"/><GradientStop Color="#FF17191D" Offset="1"/></LinearGradientBrush></Border.Background>
+  <ScrollViewer VerticalScrollBarVisibility="Hidden" HorizontalScrollBarVisibility="Disabled">
+    <StackPanel Margin="0,0,0,24">
+      <TextBlock Style="{StaticResource FlTitle}" Text="仪表盘" Margin="0,0,0,20"/>
+
+      <!-- Primary status row: connection card + symmetric traffic cards -->
+      <Grid Height="260">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="1.72*"/>
+          <ColumnDefinition Width="16"/>
+          <ColumnDefinition Width="1*"/>
+          <ColumnDefinition Width="16"/>
+          <ColumnDefinition Width="1*"/>
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0" CornerRadius="20" BorderThickness="1" BorderBrush="#FF3A2C26" Padding="24">
+          <Border.Background>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+              <GradientStop Color="#FF241C19" Offset="0"/>
+              <GradientStop Color="#FF17191D" Offset="1"/>
+            </LinearGradientBrush>
+          </Border.Background>
           <Grid>
-            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-            <StackPanel VerticalAlignment="Stretch">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*"/>
+              <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0">
               <StackPanel Orientation="Horizontal">
-                <Border Background="{Binding StateBadgeBrush}" CornerRadius="10" Padding="10,4"><StackPanel Orientation="Horizontal"><Ellipse Width="7" Height="7" Fill="{Binding StateBrush}" VerticalAlignment="Center" Margin="0,0,7,0"/><TextBlock Text="{Binding ServiceStateText}" Foreground="{Binding StateBrush}" FontSize="12" FontWeight="SemiBold"/></StackPanel></Border>
-                <Border Background="#FF262B31" CornerRadius="10" Padding="10,4" Margin="8,0,0,0"><TextBlock Text="{Binding NodeType}" Foreground="{StaticResource FlSubText}" FontSize="12"/></Border>
+                <Border Background="{Binding StateBadgeBrush}" CornerRadius="10" Padding="10,4">
+                  <StackPanel Orientation="Horizontal">
+                    <Ellipse Width="7" Height="7" Fill="{Binding StateBrush}" VerticalAlignment="Center" Margin="0,0,7,0"/>
+                    <TextBlock Text="{Binding ServiceStateText}" Foreground="{Binding StateBrush}" FontSize="12" FontWeight="SemiBold"/>
+                  </StackPanel>
+                </Border>
+                <Border Background="#FF262B31" CornerRadius="10" Padding="10,4" Margin="8,0,0,0">
+                  <TextBlock Text="{Binding NodeType}" Foreground="{StaticResource FlSubText}" FontSize="12"/>
+                </Border>
               </StackPanel>
-              <TextBlock Text="{Binding NodeName}" Foreground="{StaticResource FlText}" FontSize="25" FontWeight="Bold" Margin="0,18,0,0" TextTrimming="CharacterEllipsis" MaxWidth="390" HorizontalAlignment="Left"><TextBlock.ToolTip><ToolTip Background="#FF1A1D21" Foreground="#FFF4F5F7" BorderBrush="#FF3A404A" BorderThickness="1" Padding="12,9" HasDropShadow="True"><TextBlock Text="{Binding PlacementTarget.DataContext.Status.RunningServerDisplay, RelativeSource={RelativeSource AncestorType={x:Type ToolTip}}}" Foreground="#FFF4F5F7" FontFamily="Microsoft YaHei UI, Segoe UI" FontSize="12.5" LineHeight="20" TextWrapping="Wrap" MaxWidth="390"/></ToolTip></TextBlock.ToolTip></TextBlock>
-              <TextBlock Text="{Binding NodeSubline}" Foreground="{StaticResource FlSubText}" FontSize="12.5" Margin="0,8,0,0" TextTrimming="CharacterEllipsis" MaxWidth="390" HorizontalAlignment="Left"/>
-              <StackPanel Orientation="Horizontal" Margin="0,18,0,0">
-                <TextBlock Text="当前出站" Foreground="{StaticResource FlMuted}" FontSize="12"/>
-                <TextBlock Text="{Binding RoutingName}" Foreground="{StaticResource FlAccent}" FontSize="12" FontWeight="SemiBold" Margin="8,0,0,0"/>
-              </StackPanel>
+
+              <TextBlock Text="{Binding NodeName}" Foreground="{StaticResource FlText}" FontSize="24" FontWeight="Bold" Margin="0,16,0,0" TextTrimming="CharacterEllipsis" HorizontalAlignment="Stretch">
+                <TextBlock.ToolTip>
+                  <ToolTip Background="#FF1A1D21" Foreground="#FFF4F5F7" BorderBrush="#FF3A404A" BorderThickness="1" Padding="12,9" HasDropShadow="True">
+                    <TextBlock Text="{Binding PlacementTarget.DataContext.Status.RunningServerDisplay, RelativeSource={RelativeSource AncestorType={x:Type ToolTip}}}" Foreground="#FFF4F5F7" FontFamily="Microsoft YaHei UI, Segoe UI" FontSize="12.5" LineHeight="20" TextWrapping="Wrap" MaxWidth="390"/>
+                  </ToolTip>
+                </TextBlock.ToolTip>
+              </TextBlock>
+              <TextBlock Text="{Binding NodeSubline}" Foreground="{StaticResource FlSubText}" FontSize="12.5" Margin="0,6,0,0" TextTrimming="CharacterEllipsis" HorizontalAlignment="Left"/>
+
+              <!-- One vertical axis: every label starts at x=0, every value starts at x=64. -->
+              <Grid Margin="0,16,0,0">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="64"/>
+                  <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="Auto"/>
+                  <RowDefinition Height="Auto"/>
+                  <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0" Grid.Column="0" Text="当前出站" Style="{StaticResource FlLabel}" VerticalAlignment="Center"/>
+                <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding RoutingName}" Foreground="{StaticResource FlAccent}" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+
+                <TextBlock Grid.Row="1" Grid.Column="0" Text="当前IP" Style="{StaticResource FlLabel}" Margin="0,12,0,0" VerticalAlignment="Center"/>
+                <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal" Margin="0,12,0,0" VerticalAlignment="Center" ToolTip="{Binding IpLocationTooltip}">
+                  <Image Source="{Binding FlagSource}" Visibility="{Binding FlagVisibility}" Width="20" Height="14" Stretch="Uniform" VerticalAlignment="Center" Margin="0,0,8,0" RenderOptions.BitmapScalingMode="HighQuality"/>
+                  <TextBlock Text="{Binding IpLocationText}" Foreground="{StaticResource FlText}" FontSize="12.5" FontWeight="SemiBold" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                </StackPanel>
+
+                <TextBlock Grid.Row="2" Grid.Column="0" Text="IP评分" Style="{StaticResource FlLabel}" Margin="0,9,0,0" VerticalAlignment="Center"/>
+                <StackPanel Grid.Row="2" Grid.Column="1" Orientation="Horizontal" Margin="0,9,0,0" VerticalAlignment="Center" ToolTip="{Binding IpScoreTooltip}">
+                  <TextBlock Text="{Binding IpScoreCombined}" Foreground="{Binding IpScoreBrush}" FontSize="12.5" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                  <materialDesign:PackIcon Kind="Star" Width="13" Height="13" Foreground="{Binding IpScoreBrush}" Visibility="{Binding ScoreStarVisibility}" VerticalAlignment="Center" Margin="7,0,0,0" RenderTransformOrigin="0.5,0.5">
+                    <materialDesign:PackIcon.RenderTransform>
+                      <!-- Optical lift: the five-point star carries more weight below its geometric centre. -->
+                      <TranslateTransform Y="-1.2"/>
+                    </materialDesign:PackIcon.RenderTransform>
+                  </materialDesign:PackIcon>
+                </StackPanel>
+              </Grid>
             </StackPanel>
-            <Grid Grid.Column="1" Width="112" Height="112" VerticalAlignment="Center" Margin="8,0,2,0">
+
+            <Grid Grid.Column="1" Width="112" Height="112" VerticalAlignment="Center" Margin="10,0,0,0">
               <Ellipse Width="112" Height="112" Fill="#1AFF6A2A"/>
               <Ellipse Width="100" Height="100" Stroke="#33FF7A3D" StrokeThickness="1"/>
               <Button Width="86" Height="86" HorizontalAlignment="Center" VerticalAlignment="Center" Style="{StaticResource FlPowerButton}" Click="Power_Click" ToolTip="{Binding PowerTooltip}" AutomationProperties.Name="内核启动或停止" Opacity="{Binding PowerOpacity}">
-                <TextBlock Text="⏻" FontFamily="Segoe UI Symbol" FontSize="36" FontWeight="Normal" Foreground="White" Margin="0,-2,0,0"/>
+                <Grid Width="38" Height="38">
+                  <materialDesign:PackIcon Kind="PowerStandby" Width="34" Height="34" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="{Binding PowerRunningVisibility}"/>
+                  <materialDesign:PackIcon Kind="Play" Width="32" Height="32" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="{Binding PowerStoppedVisibility}">
+                    <materialDesign:PackIcon.RenderTransform>
+                      <!-- Optical nudge: a right-pointing triangle looks left-heavy when box-centred. -->
+                      <TranslateTransform X="2"/>
+                    </materialDesign:PackIcon.RenderTransform>
+                  </materialDesign:PackIcon>
+                </Grid>
               </Button>
             </Grid>
           </Grid>
         </Border>
 
-        <Border Grid.Column="2" Style="{StaticResource FlCardStyle}" Padding="24,22">
+        <Border Grid.Column="2" Style="{StaticResource FlCardStyle}">
           <StackPanel>
-            <StackPanel Orientation="Horizontal"><TextBlock Text="↑" Foreground="{StaticResource FlAccent}" FontWeight="Bold" FontSize="16"/><TextBlock Text=" 上传" Foreground="{StaticResource FlSubText}" FontSize="13" Margin="4,1,0,0"/></StackPanel>
+            <StackPanel Orientation="Horizontal">
+              <Border Width="28" Height="28" CornerRadius="9" Background="{StaticResource FlAccentDim}">
+                <materialDesign:PackIcon Kind="ArrowUpBold" Width="13" Height="13" Foreground="{StaticResource FlAccent}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+              </Border>
+              <TextBlock Text="上传" Foreground="{StaticResource FlSubText}" FontSize="13" FontWeight="SemiBold" Margin="10,0,0,0" VerticalAlignment="Center"/>
+            </StackPanel>
             <TextBlock Text="{Binding UploadText}" Foreground="{StaticResource FlText}" FontSize="27" FontWeight="Bold" Margin="0,16,0,0"/>
             <TextBlock Text="代理实时上传速率" Foreground="{StaticResource FlMuted}" FontSize="12" Margin="0,4,0,0"/>
-            <Border Height="1" Background="{StaticResource FlBorderSoft}" Margin="0,18,0,12"/>
+            <Border Height="1" Background="{StaticResource FlBorderSoft}" Margin="0,16,0,12"/>
             <TextBlock Text="{Binding Status.SpeedProxyDisplay}" Foreground="{StaticResource FlSubText}" FontSize="11.5" TextTrimming="CharacterEllipsis"/>
           </StackPanel>
         </Border>
-        <Border Grid.Column="4" Style="{StaticResource FlCardStyle}" Padding="24,22">
+
+        <Border Grid.Column="4" Style="{StaticResource FlCardStyle}">
           <StackPanel>
-            <StackPanel Orientation="Horizontal"><TextBlock Text="↓" Foreground="{StaticResource FlAccent}" FontWeight="Bold" FontSize="16"/><TextBlock Text=" 下载" Foreground="{StaticResource FlSubText}" FontSize="13" Margin="4,1,0,0"/></StackPanel>
+            <StackPanel Orientation="Horizontal">
+              <Border Width="28" Height="28" CornerRadius="9" Background="{StaticResource FlAccentDim}">
+                <materialDesign:PackIcon Kind="ArrowDownBold" Width="13" Height="13" Foreground="{StaticResource FlAccent}" HorizontalAlignment="Center" VerticalAlignment="Center">
+                  <materialDesign:PackIcon.RenderTransform>
+                    <!-- Optical lift: downward arrows sit visually low beside CJK labels. -->
+                    <TranslateTransform Y="-1"/>
+                  </materialDesign:PackIcon.RenderTransform>
+                </materialDesign:PackIcon>
+              </Border>
+              <TextBlock Text="下载" Foreground="{StaticResource FlSubText}" FontSize="13" FontWeight="SemiBold" Margin="10,0,0,0" VerticalAlignment="Center"/>
+            </StackPanel>
             <TextBlock Text="{Binding DownloadText}" Foreground="{StaticResource FlText}" FontSize="27" FontWeight="Bold" Margin="0,16,0,0"/>
             <TextBlock Text="代理实时下载速率" Foreground="{StaticResource FlMuted}" FontSize="12" Margin="0,4,0,0"/>
-            <Border Height="1" Background="{StaticResource FlBorderSoft}" Margin="0,18,0,12"/>
+            <Border Height="1" Background="{StaticResource FlBorderSoft}" Margin="0,16,0,12"/>
             <TextBlock Text="{Binding Status.InboundDisplay}" Foreground="{StaticResource FlSubText}" FontSize="11.5" TextTrimming="CharacterEllipsis"/>
           </StackPanel>
         </Border>
       </Grid>
 
-      <Grid Height="128" Margin="0,18,0,0">
-        <Grid.ColumnDefinitions><ColumnDefinition Width="1.35*"/><ColumnDefinition Width="16"/><ColumnDefinition Width="1*"/><ColumnDefinition Width="16"/><ColumnDefinition Width="1*"/></Grid.ColumnDefinitions>
-        <Border Grid.Column="0" Style="{StaticResource FlCardStyle}" Padding="22,18">
+      <!-- Routing, system proxy and TUN controls -->
+      <Grid Height="124" Margin="0,16,0,0">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="1.35*"/>
+          <ColumnDefinition Width="16"/>
+          <ColumnDefinition Width="1*"/>
+          <ColumnDefinition Width="16"/>
+          <ColumnDefinition Width="1*"/>
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0" Style="{StaticResource FlCardStyle}">
           <StackPanel>
             <TextBlock Text="路由模式" Foreground="{StaticResource FlMuted}" FontSize="12"/>
-            <Button x:Name="routingSelector" Style="{StaticResource FlSelectButton}" Margin="0,12,0,0" Click="RoutingSelector_Click" ToolTip="选择 v2rayN 路由模式" AutomationProperties.Name="路由模式选择">
-              <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><TextBlock Text="{Binding RoutingFullName}" Foreground="{StaticResource FlText}" FontSize="13" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/><TextBlock Grid.Column="1" Text="⌄" Foreground="{StaticResource FlSubText}" FontSize="14" FontWeight="Bold" VerticalAlignment="Center" Margin="8,0,0,3"/></Grid>
+            <Button x:Name="routingSelector" Style="{StaticResource FlSelectButton}" Margin="0,10,0,0" Click="RoutingSelector_Click" ToolTip="选择 v2rayN 路由模式" AutomationProperties.Name="路由模式选择">
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*"/>
+                  <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="{Binding RoutingFullName}" Foreground="{StaticResource FlText}" FontSize="13" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                <materialDesign:PackIcon Grid.Column="1" Kind="ChevronDown" Width="16" Height="16" Foreground="{StaticResource FlSubText}" VerticalAlignment="Center" Margin="8,1,0,0"/>
+              </Grid>
             </Button>
             <Popup x:Name="routingPopup" PlacementTarget="{Binding ElementName=routingSelector}" Placement="Bottom" StaysOpen="False" AllowsTransparency="True" PopupAnimation="Fade" VerticalOffset="6">
               <Border Width="{Binding ActualWidth, ElementName=routingSelector}" Background="#FF1A1D21" BorderBrush="#FF353B44" BorderThickness="1" CornerRadius="14" Padding="6" Margin="0,0,8,10">
-                <Border.Effect><DropShadowEffect BlurRadius="22" ShadowDepth="6" Direction="270" Opacity="0.5" Color="#FF000000"/></Border.Effect>
+                <Border.Effect>
+                  <DropShadowEffect BlurRadius="22" ShadowDepth="6" Direction="270" Opacity="0.5" Color="#FF000000"/>
+                </Border.Effect>
                 <ListBox x:Name="routingList" ItemsSource="{Binding Status.RoutingItems}" SelectedItem="{Binding Status.SelectedRouting, Mode=TwoWay}" SelectionChanged="RoutingList_SelectionChanged" Background="Transparent" BorderThickness="0" MaxHeight="230" ScrollViewer.VerticalScrollBarVisibility="Auto">
-                  <ListBox.ItemContainerStyle><Style TargetType="ListBoxItem"><Setter Property="Foreground" Value="{StaticResource FlText}"/><Setter Property="FontSize" Value="13"/><Setter Property="Padding" Value="12,9"/><Setter Property="Margin" Value="0,1"/><Setter Property="Cursor" Value="Hand"/><Setter Property="FocusVisualStyle" Value="{x:Null}"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ListBoxItem"><Border x:Name="bd" Background="Transparent" CornerRadius="10" Padding="{TemplateBinding Padding}"><ContentPresenter/></Border><ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="bd" Property="Background" Value="#FF2B3038"/></Trigger><Trigger Property="IsSelected" Value="True"><Setter TargetName="bd" Property="Background" Value="{StaticResource FlAccentDim}"/><Setter Property="Foreground" Value="{StaticResource FlAccent}"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter></Style></ListBox.ItemContainerStyle>
-                  <ListBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding Remarks}" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" FontSize="13" TextTrimming="CharacterEllipsis"/></DataTemplate></ListBox.ItemTemplate>
+                  <ListBox.ItemContainerStyle>
+                    <Style TargetType="ListBoxItem">
+                      <Setter Property="Foreground" Value="{StaticResource FlText}"/>
+                      <Setter Property="FontSize" Value="13"/>
+                      <Setter Property="Padding" Value="12,9"/>
+                      <Setter Property="Margin" Value="0,1"/>
+                      <Setter Property="Cursor" Value="Hand"/>
+                      <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+                      <Setter Property="Template">
+                        <Setter.Value>
+                          <ControlTemplate TargetType="ListBoxItem">
+                            <Border x:Name="bd" Background="Transparent" CornerRadius="10" Padding="{TemplateBinding Padding}">
+                              <ContentPresenter/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="bd" Property="Background" Value="#FF2B3038"/></Trigger>
+                              <Trigger Property="IsSelected" Value="True"><Setter TargetName="bd" Property="Background" Value="{StaticResource FlAccentDim}"/><Setter Property="Foreground" Value="{StaticResource FlAccent}"/></Trigger>
+                            </ControlTemplate.Triggers>
+                          </ControlTemplate>
+                        </Setter.Value>
+                      </Setter>
+                    </Style>
+                  </ListBox.ItemContainerStyle>
+                  <ListBox.ItemTemplate>
+                    <DataTemplate>
+                      <TextBlock Text="{Binding Remarks}" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" FontSize="13" TextTrimming="CharacterEllipsis"/>
+                    </DataTemplate>
+                  </ListBox.ItemTemplate>
                 </ListBox>
               </Border>
             </Popup>
           </StackPanel>
         </Border>
-        <Border Grid.Column="2" Style="{StaticResource FlCardStyle}" Padding="22,18">
-          <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-            <StackPanel><TextBlock Text="系统代理" Foreground="{StaticResource FlMuted}" FontSize="12"/><TextBlock Text="{Binding SystemProxyText}" Foreground="{StaticResource FlText}" FontSize="18" FontWeight="SemiBold" Margin="0,10,0,0"/><TextBlock Text="{Binding Status.InboundDisplay}" Foreground="{StaticResource FlSubText}" FontSize="11.5" Margin="0,6,0,0"/></StackPanel>
-            <ToggleButton x:Name="proxySwitch" Grid.Column="1" VerticalAlignment="Center" Style="{StaticResource FlSwitch}" IsChecked="{Binding IsSystemProxyOn, Mode=OneWay}" Checked="ProxySwitch_Checked" Unchecked="ProxySwitch_Unchecked"/>
+
+        <Border Grid.Column="2" Style="{StaticResource FlCardStyle}">
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*"/>
+              <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel>
+              <TextBlock Text="系统代理" Foreground="{StaticResource FlMuted}" FontSize="12"/>
+              <TextBlock Text="{Binding SystemProxyText}" Foreground="{StaticResource FlText}" FontSize="18" FontWeight="SemiBold" Margin="0,10,0,0"/>
+              <TextBlock Text="{Binding Status.InboundDisplay}" Foreground="{StaticResource FlSubText}" FontSize="11.5" Margin="0,6,0,0" TextTrimming="CharacterEllipsis"/>
+            </StackPanel>
+            <ToggleButton x:Name="proxySwitch" Grid.Column="1" VerticalAlignment="Center" Margin="8,0,0,0" Style="{StaticResource FlSwitch}" IsChecked="{Binding IsSystemProxyOn, Mode=OneWay}" Checked="ProxySwitch_Checked" Unchecked="ProxySwitch_Unchecked"/>
           </Grid>
         </Border>
-        <Border Grid.Column="4" Style="{StaticResource FlCardStyle}" Padding="22,18">
-          <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-            <StackPanel><TextBlock Text="虚拟网卡 / TUN" Foreground="{StaticResource FlMuted}" FontSize="12"/><TextBlock Text="{Binding TunText}" Foreground="{StaticResource FlText}" FontSize="18" FontWeight="SemiBold" Margin="0,10,0,0"/><TextBlock Text="由 v2rayN 内核接管" Foreground="{StaticResource FlSubText}" FontSize="11.5" Margin="0,6,0,0"/></StackPanel>
-            <ToggleButton x:Name="tunSwitch" Grid.Column="1" VerticalAlignment="Center" Style="{StaticResource FlSwitch}" IsChecked="{Binding Status.EnableTun, Mode=OneWay}" Checked="TunSwitch_Checked" Unchecked="TunSwitch_Unchecked"/>
+
+        <Border Grid.Column="4" Style="{StaticResource FlCardStyle}">
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*"/>
+              <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel>
+              <TextBlock Text="虚拟网卡 / TUN" Foreground="{StaticResource FlMuted}" FontSize="12"/>
+              <TextBlock Text="{Binding TunText}" Foreground="{StaticResource FlText}" FontSize="18" FontWeight="SemiBold" Margin="0,10,0,0"/>
+              <TextBlock Text="由 v2rayN 内核接管" Foreground="{StaticResource FlSubText}" FontSize="11.5" Margin="0,6,0,0"/>
+            </StackPanel>
+            <ToggleButton x:Name="tunSwitch" Grid.Column="1" VerticalAlignment="Center" Margin="8,0,0,0" Style="{StaticResource FlSwitch}" IsChecked="{Binding Status.EnableTun, Mode=OneWay}" Checked="TunSwitch_Checked" Unchecked="TunSwitch_Unchecked"/>
           </Grid>
         </Border>
       </Grid>
 
-      <Grid Height="260" Margin="0,18,0,0">
-        <Grid.ColumnDefinitions><ColumnDefinition Width="1.15*"/><ColumnDefinition Width="16"/><ColumnDefinition Width="1.4*"/></Grid.ColumnDefinitions>
-        <Border Grid.Column="0" Style="{StaticResource FlCardStyle}" Padding="24,20">
+      <!-- Subscription overview and quick actions -->
+      <Grid Height="268" Margin="0,16,0,0">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="1.15*"/>
+          <ColumnDefinition Width="16"/>
+          <ColumnDefinition Width="1.4*"/>
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0" Style="{StaticResource FlCardStyle}">
           <StackPanel>
             <TextBlock Text="当前配置" Foreground="{StaticResource FlMuted}" FontSize="12"/>
-            <TextBlock Text="{Binding SubscriptionName}" Foreground="{StaticResource FlText}" FontSize="22" FontWeight="Bold" Margin="0,12,0,0" TextTrimming="CharacterEllipsis"/>
-            <StackPanel Orientation="Horizontal" Margin="0,14,0,0"><TextBlock Text="{Binding NodeCountText}" Foreground="{StaticResource FlAccent}" FontSize="13" FontWeight="SemiBold"/><TextBlock Text="  ·  数据来自 v2rayN 订阅" Foreground="{StaticResource FlSubText}" FontSize="12" Margin="4,0,0,0"/></StackPanel>
-            <ItemsControl ItemsSource="{Binding PreviewNodes}" Margin="0,10,0,0">
-              <ItemsControl.ItemTemplate><DataTemplate><Grid Height="23"><Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><Ellipse Width="6" Height="6" Fill="{StaticResource FlAccent}" VerticalAlignment="Center"/><TextBlock Grid.Column="1" Text="{Binding Remarks}" Foreground="{StaticResource FlSubText}" FontSize="11.5" Margin="9,0,8,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/><TextBlock Grid.Column="2" Text="{Binding DelayVal, TargetNullValue=未测试}" Foreground="{Binding Delay, Converter={StaticResource DelayColor}}" FontSize="11.5" FontWeight="SemiBold" VerticalAlignment="Center"/></Grid></DataTemplate></ItemsControl.ItemTemplate>
+            <TextBlock Text="{Binding SubscriptionName}" Foreground="{StaticResource FlText}" FontSize="22" FontWeight="Bold" Margin="0,10,0,0" TextTrimming="CharacterEllipsis"/>
+            <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+              <TextBlock Text="{Binding NodeCountText}" Foreground="{StaticResource FlAccent}" FontSize="13" FontWeight="SemiBold"/>
+              <TextBlock Text="·  数据来自 v2rayN 订阅" Foreground="{StaticResource FlSubText}" FontSize="12" Margin="8,0,0,0"/>
+            </StackPanel>
+            <ItemsControl ItemsSource="{Binding PreviewNodes}" Margin="0,8,0,0">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                  <Grid Height="23">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="8"/>
+                      <ColumnDefinition Width="*"/>
+                      <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <Ellipse Width="5" Height="5" Fill="{StaticResource FlAccent}" VerticalAlignment="Center"/>
+                    <TextBlock Grid.Column="1" Text="{Binding Remarks}" Foreground="{StaticResource FlSubText}" FontSize="11.5" Margin="9,0,8,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                    <TextBlock Grid.Column="2" Text="{Binding DelayVal, TargetNullValue=未测试}" Foreground="{Binding Delay, Converter={StaticResource DelayColor}}" FontSize="11.5" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                  </Grid>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
             </ItemsControl>
-            <Button Style="{StaticResource FlButton}" HorizontalAlignment="Left" Margin="0,10,0,0" Padding="16,6" Click="OpenProfiles_Click" Content="管理节点  →"/>
+            <Button Style="{StaticResource FlButton}" HorizontalAlignment="Left" Margin="0,10,0,0" Padding="16,6" Click="OpenProfiles_Click">
+              <StackPanel Orientation="Horizontal">
+                <TextBlock Text="管理节点" VerticalAlignment="Center"/>
+                <materialDesign:PackIcon Kind="ArrowRight" Width="14" Height="14" VerticalAlignment="Center" Margin="7,0,0,0"/>
+              </StackPanel>
+            </Button>
           </StackPanel>
         </Border>
-        <Border Grid.Column="2" Style="{StaticResource FlCardStyle}" Padding="24,20">
+
+        <Border Grid.Column="2" Style="{StaticResource FlCardStyle}">
           <StackPanel>
             <TextBlock Text="快捷操作" Foreground="{StaticResource FlMuted}" FontSize="12"/>
-            <WrapPanel Margin="0,14,0,0">
-              <Button Style="{StaticResource FlButton}" Margin="0,0,10,10" Click="RefreshSub_Click" Content="更新订阅（经代理）"/>
-              <Button Style="{StaticResource FlButton}" Margin="0,0,10,10" Click="Ping_Click" Content="真连接延迟"/>
-              <Button Style="{StaticResource FlButton}" Margin="0,0,10,10" Click="Speed_Click" Content="节点测速"/>
-              <Button Style="{StaticResource FlButton}" Margin="0,0,10,10" Click="OpenSettings_Click" Content="全部设置"/>
+            <WrapPanel Margin="0,12,0,0">
+              <Button Style="{StaticResource FlButton}" Margin="0,0,8,8" Padding="15,8" Click="RefreshSub_Click">
+                <StackPanel Orientation="Horizontal">
+                  <materialDesign:PackIcon Kind="Download" Width="14" Height="14" Foreground="{StaticResource FlAccent}" VerticalAlignment="Center">
+                    <materialDesign:PackIcon.RenderTransform><TranslateTransform Y="-1"/></materialDesign:PackIcon.RenderTransform>
+                  </materialDesign:PackIcon>
+                  <TextBlock Text="更新订阅（经代理）" VerticalAlignment="Center" Margin="8,0,0,0"/>
+                </StackPanel>
+              </Button>
+              <Button Style="{StaticResource FlButton}" Margin="0,0,8,8" Padding="15,8" Click="Ping_Click" Content="真连接延迟"/>
+              <Button Style="{StaticResource FlButton}" Margin="0,0,8,8" Padding="15,8" Click="Speed_Click" Content="节点测速"/>
+              <Button Style="{StaticResource FlButton}" Margin="0,0,8,8" Padding="15,8" Click="OpenSettings_Click" Content="全部设置"/>
             </WrapPanel>
-            <Border Height="1" Background="{StaticResource FlBorderSoft}" Margin="0,4,0,14"/>
+            <Border Height="1" Background="{StaticResource FlBorderSoft}" Margin="0,2,0,12"/>
             <TextBlock Text="后端状态" Foreground="{StaticResource FlMuted}" FontSize="11.5"/>
-            <WrapPanel Margin="0,9,0,0"><Border Background="#FF15181C" CornerRadius="11" Padding="11,5" Margin="0,0,8,8"><TextBlock Text="{Binding Status.InboundDisplay}" Foreground="{StaticResource FlSubText}" FontSize="11.5"/></Border><Border Background="#FF15181C" CornerRadius="11" Padding="11,5" Margin="0,0,8,8"><TextBlock Text="{Binding Status.RunningInfoDisplay}" Foreground="{StaticResource FlSubText}" FontSize="11.5"/></Border></WrapPanel>
+            <WrapPanel Margin="0,8,0,0">
+              <Border Background="#FF13161A" CornerRadius="10" Padding="11,5" Margin="0,0,8,8">
+                <TextBlock Text="{Binding Status.InboundDisplay}" Foreground="{StaticResource FlSubText}" FontSize="11.5" TextTrimming="CharacterEllipsis"/>
+              </Border>
+              <Border Background="#FF13161A" CornerRadius="10" Padding="11,5" Margin="0,0,8,8">
+                <TextBlock Text="{Binding Status.RunningInfoDisplay}" Foreground="{StaticResource FlSubText}" FontSize="11.5"/>
+              </Border>
+            </WrapPanel>
           </StackPanel>
         </Border>
       </Grid>

@@ -21,8 +21,41 @@
       <ResourceDictionary>
         <ResourceDictionary.MergedDictionaries><ResourceDictionary Source="/Themes/FlClashTheme.xaml"/></ResourceDictionary.MergedDictionaries>
         <Style x:Key="FlNav" TargetType="RadioButton">
-          <Setter Property="Foreground" Value="{StaticResource FlSubText}"/><Setter Property="Background" Value="Transparent"/><Setter Property="FontSize" Value="14.5"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="FontFamily" Value="Microsoft YaHei UI, Segoe UI"/><Setter Property="Height" Value="46"/><Setter Property="Margin" Value="12,2"/><Setter Property="Cursor" Value="Hand"/><Setter Property="FocusVisualStyle" Value="{x:Null}"/><Setter Property="GroupName" Value="FlNavGroup"/>
-          <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="RadioButton"><Grid><Border x:Name="bd" Background="{TemplateBinding Background}" CornerRadius="14" Padding="18,0"><ContentPresenter VerticalAlignment="Center"/></Border><Border x:Name="indicator" Width="3" Height="22" CornerRadius="2" HorizontalAlignment="Left" Margin="8,0,0,0" Background="{StaticResource FlAccent}" Visibility="Collapsed"/></Grid><ControlTemplate.Triggers><Trigger Property="IsChecked" Value="True"><Setter TargetName="bd" Property="Background" Value="#FF23272C"/><Setter TargetName="indicator" Property="Visibility" Value="Visible"/><Setter Property="Foreground" Value="{StaticResource FlText}"/></Trigger><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="bd" Property="Background" Value="#FF1D2024"/></Trigger><Trigger Property="IsEnabled" Value="False"><Setter TargetName="bd" Property="Opacity" Value="0.45"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+          <Setter Property="Foreground" Value="{StaticResource FlSubText}"/>
+          <Setter Property="Background" Value="Transparent"/>
+          <Setter Property="FontSize" Value="14"/>
+          <Setter Property="FontWeight" Value="SemiBold"/>
+          <Setter Property="FontFamily" Value="Microsoft YaHei UI, Segoe UI"/>
+          <Setter Property="Height" Value="46"/>
+          <Setter Property="Margin" Value="10,2"/>
+          <Setter Property="Cursor" Value="Hand"/>
+          <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+          <Setter Property="GroupName" Value="FlNavGroup"/>
+          <Setter Property="Template">
+            <Setter.Value>
+              <ControlTemplate TargetType="RadioButton">
+                <Grid>
+                  <Border x:Name="bd" Background="{TemplateBinding Background}" CornerRadius="13" Padding="16,0">
+                    <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Stretch"/>
+                  </Border>
+                  <Border x:Name="indicator" Width="3" Height="20" CornerRadius="1.5" HorizontalAlignment="Left" Margin="1,0,0,0" Background="{StaticResource FlAccent}" Visibility="Collapsed"/>
+                </Grid>
+                <ControlTemplate.Triggers>
+                  <Trigger Property="IsChecked" Value="True">
+                    <Setter TargetName="bd" Property="Background" Value="#FF20252B"/>
+                    <Setter TargetName="indicator" Property="Visibility" Value="Visible"/>
+                    <Setter Property="Foreground" Value="{StaticResource FlText}"/>
+                  </Trigger>
+                  <Trigger Property="IsMouseOver" Value="True">
+                    <Setter TargetName="bd" Property="Background" Value="#FF1B1F24"/>
+                  </Trigger>
+                  <Trigger Property="IsEnabled" Value="False">
+                    <Setter TargetName="bd" Property="Opacity" Value="0.45"/>
+                  </Trigger>
+                </ControlTemplate.Triggers>
+              </ControlTemplate>
+            </Setter.Value>
+          </Setter>
         </Style>
         <Style x:Key="FlWinBtn" TargetType="Button">
           <Setter Property="Width" Value="42"/><Setter Property="Height" Value="34"/><Setter Property="Foreground" Value="{StaticResource FlSubText}"/><Setter Property="Background" Value="Transparent"/><Setter Property="BorderThickness" Value="0"/><Setter Property="FontSize" Value="14"/><Setter Property="Cursor" Value="Hand"/><Setter Property="FocusVisualStyle" Value="{x:Null}"/><Setter Property="shell:WindowChrome.IsHitTestVisibleInChrome" Value="True"/>
@@ -35,7 +68,7 @@
         <Grid.ColumnDefinitions><ColumnDefinition Width="222"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
         <Border Grid.Column="0" Background="{StaticResource FlSidebar}" BorderBrush="#FF1E2226" BorderThickness="0,0,1,0">
           <DockPanel LastChildFill="True">
-            <StackPanel DockPanel.Dock="Top" Margin="22,26,18,0">
+            <StackPanel DockPanel.Dock="Top" Margin="24,28,18,0">
               <StackPanel Orientation="Horizontal">
                 <Border Width="38" Height="38" CornerRadius="12" Background="{StaticResource FlAccent}"><materialDesign:PackIcon Kind="LightningBolt" Width="22" Height="22" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
                 <StackPanel Margin="11,0,0,0" VerticalAlignment="Center"><TextBlock Text="Orin-v2rayN" Foreground="{StaticResource FlText}" FontSize="17" FontWeight="Bold"/><TextBlock Text="SIMPLE UI" Foreground="{StaticResource FlMuted}" FontSize="9.5" FontWeight="SemiBold" Margin="0,1,0,0"/></StackPanel>
@@ -51,27 +84,29 @@
               </Border>
             </StackPanel>
             <StackPanel Margin="0,32,0,0">
-              <TextBlock Text="导航" Foreground="{StaticResource FlMuted}" FontSize="10.5" FontWeight="SemiBold" Margin="30,0,0,8"/>
-              <RadioButton x:Name="navDashboard" Style="{StaticResource FlNav}" IsChecked="True" Checked="Nav_Checked"><StackPanel Orientation="Horizontal"><materialDesign:PackIcon Kind="Speedometer" Width="18" Height="18" VerticalAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"/><TextBlock Text="仪表盘" Margin="14,0,0,0" VerticalAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"/></StackPanel></RadioButton>
-              <RadioButton x:Name="navProfiles" Style="{StaticResource FlNav}" Checked="Nav_Checked"><StackPanel Orientation="Horizontal"><materialDesign:PackIcon Kind="Server" Width="18" Height="18" VerticalAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"/><TextBlock Text="代理" Margin="14,0,0,0" VerticalAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"/></StackPanel></RadioButton>
-              <RadioButton x:Name="navSettings" Style="{StaticResource FlNav}" Checked="Nav_Checked"><StackPanel Orientation="Horizontal"><materialDesign:PackIcon Kind="SettingsOutline" Width="18" Height="18" VerticalAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"/><TextBlock Text="设置" Margin="14,0,0,0" VerticalAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"/></StackPanel></RadioButton>
+              <TextBlock Text="导航" Foreground="{StaticResource FlMuted}" FontSize="11" FontWeight="SemiBold" Margin="26,0,0,10"/>
+              <RadioButton x:Name="navDashboard" Style="{StaticResource FlNav}" IsChecked="True" Checked="Nav_Checked"><Grid><Grid.ColumnDefinitions><ColumnDefinition Width="20"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><materialDesign:PackIcon Grid.Column="0" Kind="Speedometer" Width="18" Height="18" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"/><TextBlock Grid.Column="1" Text="仪表盘" Margin="12,0,0,0" VerticalAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"/></Grid></RadioButton>
+              <RadioButton x:Name="navProfiles" Style="{StaticResource FlNav}" Checked="Nav_Checked"><Grid><Grid.ColumnDefinitions><ColumnDefinition Width="20"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><materialDesign:PackIcon Grid.Column="0" Kind="Server" Width="18" Height="18" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"/><TextBlock Grid.Column="1" Text="代理" Margin="12,0,0,0" VerticalAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"/></Grid></RadioButton>
+              <RadioButton x:Name="navSettings" Style="{StaticResource FlNav}" Checked="Nav_Checked"><Grid><Grid.ColumnDefinitions><ColumnDefinition Width="20"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><materialDesign:PackIcon Grid.Column="0" Kind="SettingsOutline" Width="18" Height="18" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"/><TextBlock Grid.Column="1" Text="设置" Margin="12,0,0,0" VerticalAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"/></Grid></RadioButton>
+              <RadioButton x:Name="navIpLookup" Style="{StaticResource FlNav}" Checked="Nav_Checked"><Grid><Grid.ColumnDefinitions><ColumnDefinition Width="20"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><materialDesign:PackIcon Grid.Column="0" Kind="Web" Width="18" Height="18" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"/><TextBlock Grid.Column="1" Text="IP查询" Margin="12,0,0,0" VerticalAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"/></Grid></RadioButton>
             </StackPanel>
           </DockPanel>
         </Border>
         <Grid Grid.Column="1">
           <Grid.RowDefinitions><RowDefinition Height="42"/><RowDefinition Height="*"/></Grid.RowDefinitions>
           <Grid Grid.Row="0" Background="{StaticResource FlBg}">
-            <TextBlock Text="Orin-v2rayN" Foreground="#FF59616D" FontSize="11.5" VerticalAlignment="Center" Margin="30,0,0,0"/>
+            <TextBlock Text="Orin-v2rayN" Foreground="#FF626B78" FontSize="11.5" VerticalAlignment="Center" Margin="32,0,0,0"/>
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,8,0">
               <Button Style="{StaticResource FlRoundButton}" Background="#FF1FB978" Margin="0,0,8,0" Click="QuickCheckUpdate_Click" ToolTip="检查更新" AutomationProperties.Name="检查更新" shell:WindowChrome.IsHitTestVisibleInChrome="True"><materialDesign:PackIcon Kind="Check" Width="18" Height="18"/></Button><Button Style="{StaticResource FlRoundButton}" Background="#FF24282E" Margin="0,0,12,0" Click="QuickReload_Click" ToolTip="重载配置并重启核心" AutomationProperties.Name="重载配置" shell:WindowChrome.IsHitTestVisibleInChrome="True"><materialDesign:PackIcon Kind="Reload" Width="18" Height="18" Foreground="{StaticResource FlSubText}"/></Button><Button Style="{StaticResource FlWinBtn}" Click="Minimize_Click" Content="─" ToolTip="最小化"/>
               <Button x:Name="btnMaximize" Style="{StaticResource FlWinBtn}" Click="Maximize_Click" Content="□" ToolTip="最大化 / 还原"/>
               <Button Style="{StaticResource FlWinBtn}" Click="Close_Click" Content="✕" ToolTip="隐藏到托盘"/>
             </StackPanel>
           </Grid>
-          <Grid Grid.Row="1" Margin="30,2,28,18">
+          <Grid Grid.Row="1" Margin="32,4,32,24">
             <Grid x:Name="pageDashboard"><view:FlDashboardView x:Name="dashboardView"/></Grid>
             <Grid x:Name="pageProfiles" Visibility="Collapsed"><view:FlProfilesView x:Name="profilesView"/></Grid>
             <Grid x:Name="pageSettings" Visibility="Collapsed"><view:FlSettingsView x:Name="settingsView"/></Grid>
+            <Grid x:Name="pageIpLookup" Visibility="Collapsed"><view:FlIpLookupView x:Name="ipLookupView"/></Grid>
             <Grid x:Name="pageAdvanced" Visibility="Collapsed">
               <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
               <DockPanel Grid.Row="0" Margin="0,0,0,12">

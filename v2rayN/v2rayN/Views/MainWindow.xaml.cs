@@ -360,17 +360,26 @@ public partial class MainWindow
 
     private void Nav_Checked(object sender, RoutedEventArgs e)
     {
-        if (pageDashboard == null) return;
+        if (pageDashboard == null || pageIpLookup == null) return;
         if (sender == navDashboard) ShowPage(pageDashboard);
         else if (sender == navProfiles) ShowPage(pageProfiles);
         else if (sender == navSettings) ShowPage(pageSettings);
+        else if (sender == navIpLookup) ShowPage(pageIpLookup);
     }
 
     private void ShowPage(Grid page)
     {
         if (page != pageAdvanced) MoveAdvancedBack();
-        foreach (var p in new[] { pageDashboard, pageProfiles, pageSettings, pageAdvanced }) p.Visibility = Visibility.Collapsed;
+        foreach (var p in new[] { pageDashboard, pageProfiles, pageSettings, pageIpLookup, pageAdvanced }) p.Visibility = Visibility.Collapsed;
         page.Visibility = Visibility.Visible;
+        if (page == pageIpLookup)
+        {
+            _ = ipLookupView.ActivateAsync();
+        }
+        else if (page == pageDashboard)
+        {
+            dashboardView.OnActivated();
+        }
     }
 
     private void ShowAdvancedProfiles()
