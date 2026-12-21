@@ -1,4 +1,4 @@
-# Orin-v2rayN v1.1.1
+# Orin-v2rayN v1.2.0
 
 [English](README.md) | **简体中文**
 
@@ -32,6 +32,10 @@
 
 ![Orin-v2rayN 设置中心；左侧节点名称已打码](docs/screenshots/settings.png)
 
+## v1.2.0 更新内容
+
+- **IP查询新增页面刷新按钮**：位于网页右上角主题调色盘按钮左侧，点击即可重新加载当前 IP 网页；刷新时显示旋转反馈，并自动适配网站深色/浅色配色。按钮仅在应用内嵌的 ip.net.coffee 页面注入，不改动远端网站源码。
+
 ## v1.1.1 更新内容
 
 - **界面自动跟随系统深浅色**：新版 Orin 界面会读取 Windows 的深色/浅色设置，并在系统切换时实时更新；原版主题设置中手动选择浅色或深色时也会生效。
@@ -60,17 +64,17 @@
 
 前往 [GitHub Releases](https://github.com/DevinWu66/Orin-v2rayN/releases/latest) 下载最新版本。
 
-最新发行版文件名：`Orin-v2rayN-v1.1.1-win-x64.zip`
+最新发行版文件名：`Orin-v2rayN-v1.2.0-win-x64.zip`
 
 1. 解压压缩包。
 2. 保持 `bin` 目录与 `v2rayN.exe` 位于同一目录。
 3. 运行 `v2rayN.exe`。首次运行会在程序目录下创建 `guiConfigs` 保存配置。
 4. 校验文件完整性：下载发行版中的 `SHA256SUMS.txt`，核对压缩包的 SHA-256。
 
-v1.1.1 压缩包 SHA-256：
+v1.2.0 压缩包 SHA-256：
 
 ```text
-f476850a76010c3d7bf853b438dbd156dac5a5f7c927dc04729d98d749694edf  Orin-v2rayN-v1.1.1-win-x64.zip
+e610fdfb55403830c881f476bb0b43a6416d9144469996b6cad82d242619f12b  Orin-v2rayN-v1.2.0-win-x64.zip
 ```
 
 > 应用内 IP查询页面依赖 Microsoft Edge WebView2 Runtime；Windows 11 及较新的 Windows 10 已预装。其余后端核心与 .NET 运行时已包含在自包含发行版中。

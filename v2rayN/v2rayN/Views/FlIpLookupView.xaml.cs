@@ -71,6 +71,16 @@ public partial class FlIpLookupView : UserControl
             core.Settings.AreBrowserAcceleratorKeysEnabled = true;
             ApplyPreferredColorScheme(core);
 
+            try
+            {
+                await core.AddScriptToExecuteOnDocumentCreatedAsync(IpPageEnhancer.DocumentScript);
+            }
+            catch (Exception ex)
+            {
+                // The lookup remains fully usable even if a future runtime declines script injection.
+                Logging.SaveLog("FlIpLookupView.Enhance", ex);
+            }
+
             core.NavigationStarting += (_, args) =>
             {
                 if (!Uri.TryCreate(args.Uri, UriKind.Absolute, out var uri) || (uri.Scheme != Uri.UriSchemeHttp && uri.Scheme != Uri.UriSchemeHttps))

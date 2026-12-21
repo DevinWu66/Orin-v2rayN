@@ -1,4 +1,4 @@
-# Orin-v2rayN v1.1.1
+# Orin-v2rayN v1.2.0
 
 **English** | [简体中文](README.zh-CN.md)
 
@@ -23,6 +23,10 @@
 ### Settings
 
 ![Orin-v2rayN settings hub with grouped controls; the sidebar node name is mosaicked](docs/screenshots/settings.png)
+
+## What's new in v1.2.0
+
+- Added a refresh button beside the theme palette in the embedded ip.net.coffee view. It reloads the current web page, shows a brief rotating refresh indicator, matches the site's light/dark colors and stays available on supported ip.net.coffee subpages.
 
 ## What's new in v1.1.1
 
