@@ -1,8 +1,8 @@
-# Orin-v2rayN v1.1.0
+# Orin-v2rayN v1.1.1
 
 **English** | [简体中文](README.zh-CN.md)
 
-> Orin-v2rayN is a simplified, modern desktop frontend for v2rayN with a clean dark UI, while keeping the original v2rayN backend, configuration, subscription, routing and core functionality.
+> Orin-v2rayN is a simplified, modern desktop frontend for v2rayN with a clean adaptive dark/light UI, while keeping the original v2rayN backend, configuration, subscription, routing and core functionality.
 
 ## Screenshots
 
@@ -23,6 +23,13 @@
 ### Settings
 
 ![Orin-v2rayN settings hub with grouped controls; the sidebar node name is mosaicked](docs/screenshots/settings.png)
+
+## What's new in v1.1.1
+
+- The modern Orin interface now follows Windows dark/light mode automatically and switches live while running. Explicit Light/Dark choices in the original theme settings are honoured too.
+- The embedded IP查询 view follows the same theme instead of being forced to dark.
+- The in-app update check for v2rayN now targets `DevinWu66/Orin-v2rayN` releases and verifies the downloaded package is an Orin build before launching the updater. Upstream 2dust packages are rejected, preventing the stock interface from replacing Orin.
+- No change to the documentation screenshots.
 
 ## What's new in v1.1.0
 

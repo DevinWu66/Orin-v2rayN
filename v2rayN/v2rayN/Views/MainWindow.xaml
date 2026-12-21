@@ -13,15 +13,14 @@
     x:TypeArguments="vms:MainWindowViewModel"
     Title="Orin-v2rayN"
     Width="1380" Height="900" MinWidth="1080" MinHeight="700"
-    Background="#FF0D0F11" WindowStyle="None" ResizeMode="CanResize"
+    Background="{DynamicResource FlBg}" WindowStyle="None" ResizeMode="CanResize"
     WindowStartupLocation="CenterScreen" UseLayoutRounding="True" SnapsToDevicePixels="True"
     TextOptions.TextFormattingMode="Display" Icon="/Resources/v2rayN.ico">
     <shell:WindowChrome.WindowChrome><shell:WindowChrome CaptionHeight="42" ResizeBorderThickness="6" CornerRadius="0" GlassFrameThickness="0" UseAeroCaptionButtons="False"/></shell:WindowChrome.WindowChrome>
     <Window.Resources>
       <ResourceDictionary>
-        <ResourceDictionary.MergedDictionaries><ResourceDictionary Source="/Themes/FlClashTheme.xaml"/></ResourceDictionary.MergedDictionaries>
         <Style x:Key="FlNav" TargetType="RadioButton">
-          <Setter Property="Foreground" Value="{StaticResource FlSubText}"/>
+          <Setter Property="Foreground" Value="{DynamicResource FlSubText}"/>
           <Setter Property="Background" Value="Transparent"/>
           <Setter Property="FontSize" Value="14"/>
           <Setter Property="FontWeight" Value="SemiBold"/>
@@ -38,16 +37,16 @@
                   <Border x:Name="bd" Background="{TemplateBinding Background}" CornerRadius="13" Padding="16,0">
                     <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Stretch"/>
                   </Border>
-                  <Border x:Name="indicator" Width="3" Height="20" CornerRadius="1.5" HorizontalAlignment="Left" Margin="1,0,0,0" Background="{StaticResource FlAccent}" Visibility="Collapsed"/>
+                  <Border x:Name="indicator" Width="3" Height="20" CornerRadius="1.5" HorizontalAlignment="Left" Margin="1,0,0,0" Background="{DynamicResource FlAccent}" Visibility="Collapsed"/>
                 </Grid>
                 <ControlTemplate.Triggers>
                   <Trigger Property="IsChecked" Value="True">
-                    <Setter TargetName="bd" Property="Background" Value="#FF20252B"/>
+                    <Setter TargetName="bd" Property="Background" Value="{DynamicResource FlNavSelected}"/>
                     <Setter TargetName="indicator" Property="Visibility" Value="Visible"/>
-                    <Setter Property="Foreground" Value="{StaticResource FlText}"/>
+                    <Setter Property="Foreground" Value="{DynamicResource FlText}"/>
                   </Trigger>
                   <Trigger Property="IsMouseOver" Value="True">
-                    <Setter TargetName="bd" Property="Background" Value="#FF1B1F24"/>
+                    <Setter TargetName="bd" Property="Background" Value="{DynamicResource FlNavHover}"/>
                   </Trigger>
                   <Trigger Property="IsEnabled" Value="False">
                     <Setter TargetName="bd" Property="Opacity" Value="0.45"/>
@@ -58,33 +57,33 @@
           </Setter>
         </Style>
         <Style x:Key="FlWinBtn" TargetType="Button">
-          <Setter Property="Width" Value="42"/><Setter Property="Height" Value="34"/><Setter Property="Foreground" Value="{StaticResource FlSubText}"/><Setter Property="Background" Value="Transparent"/><Setter Property="BorderThickness" Value="0"/><Setter Property="FontSize" Value="14"/><Setter Property="Cursor" Value="Hand"/><Setter Property="FocusVisualStyle" Value="{x:Null}"/><Setter Property="shell:WindowChrome.IsHitTestVisibleInChrome" Value="True"/>
-          <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button"><Border x:Name="bd" Background="{TemplateBinding Background}" CornerRadius="9"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="bd" Property="Background" Value="#FF24282E"/><Setter Property="Foreground" Value="{StaticResource FlText}"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+          <Setter Property="Width" Value="42"/><Setter Property="Height" Value="34"/><Setter Property="Foreground" Value="{DynamicResource FlSubText}"/><Setter Property="Background" Value="Transparent"/><Setter Property="BorderThickness" Value="0"/><Setter Property="FontSize" Value="14"/><Setter Property="Cursor" Value="Hand"/><Setter Property="FocusVisualStyle" Value="{x:Null}"/><Setter Property="shell:WindowChrome.IsHitTestVisibleInChrome" Value="True"/>
+          <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button"><Border x:Name="bd" Background="{TemplateBinding Background}" CornerRadius="9"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="bd" Property="Background" Value="{DynamicResource FlTopButton}"/><Setter Property="Foreground" Value="{DynamicResource FlText}"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
         </Style>
       </ResourceDictionary>
     </Window.Resources>
     <materialDesign:DialogHost Identifier="RootDialog" CloseOnClickAway="True" Style="{StaticResource MaterialDesignEmbeddedDialogHost}">
-      <Grid Background="{StaticResource FlBg}">
+      <Grid Background="{DynamicResource FlBg}">
         <Grid.ColumnDefinitions><ColumnDefinition Width="222"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-        <Border Grid.Column="0" Background="{StaticResource FlSidebar}" BorderBrush="#FF1E2226" BorderThickness="0,0,1,0">
+        <Border Grid.Column="0" Background="{DynamicResource FlSidebar}" BorderBrush="{DynamicResource FlSidebarBorder}" BorderThickness="0,0,1,0">
           <DockPanel LastChildFill="True">
             <StackPanel DockPanel.Dock="Top" Margin="24,28,18,0">
               <StackPanel Orientation="Horizontal">
-                <Border Width="38" Height="38" CornerRadius="12" Background="{StaticResource FlAccent}"><materialDesign:PackIcon Kind="LightningBolt" Width="22" Height="22" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
-                <StackPanel Margin="11,0,0,0" VerticalAlignment="Center"><TextBlock Text="Orin-v2rayN" Foreground="{StaticResource FlText}" FontSize="17" FontWeight="Bold"/><TextBlock Text="SIMPLE UI" Foreground="{StaticResource FlMuted}" FontSize="9.5" FontWeight="SemiBold" Margin="0,1,0,0"/></StackPanel>
+                <Border Width="38" Height="38" CornerRadius="12" Background="{DynamicResource FlAccent}"><materialDesign:PackIcon Kind="LightningBolt" Width="22" Height="22" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                <StackPanel Margin="11,0,0,0" VerticalAlignment="Center"><TextBlock Text="Orin-v2rayN" Foreground="{DynamicResource FlText}" FontSize="17" FontWeight="Bold"/><TextBlock Text="SIMPLE UI" Foreground="{DynamicResource FlMuted}" FontSize="9.5" FontWeight="SemiBold" Margin="0,1,0,0"/></StackPanel>
               </StackPanel>
             </StackPanel>
             <StackPanel DockPanel.Dock="Bottom" Margin="16,0,16,18">
-              <Border Background="{StaticResource FlCard}" CornerRadius="16" Padding="14,12" Margin="0,0,0,12">
+              <Border Background="{DynamicResource FlCard}" CornerRadius="16" Padding="14,12" Margin="0,0,0,12">
                 <StackPanel>
-                  <StackPanel Orientation="Horizontal"><Ellipse x:Name="sideDot" Width="8" Height="8" Fill="{StaticResource FlGreen}" VerticalAlignment="Center" Margin="0,0,8,0"/><TextBlock Text="v2rayN 后端" Foreground="{StaticResource FlSubText}" FontSize="11.5" FontWeight="SemiBold"/></StackPanel>
-                  <TextBlock x:Name="txtSideNode" Foreground="{StaticResource FlText}" FontSize="12.5" FontWeight="SemiBold" Margin="0,8,0,0" TextTrimming="CharacterEllipsis" ToolTipService.IsEnabled="False"/>
-                  <TextBlock x:Name="txtSideVersion" Foreground="{StaticResource FlMuted}" FontSize="10.5" Margin="0,5,0,0"/>
+                  <StackPanel Orientation="Horizontal"><Ellipse x:Name="sideDot" Width="8" Height="8" Fill="{DynamicResource FlGreen}" VerticalAlignment="Center" Margin="0,0,8,0"/><TextBlock Text="v2rayN 后端" Foreground="{DynamicResource FlSubText}" FontSize="11.5" FontWeight="SemiBold"/></StackPanel>
+                  <TextBlock x:Name="txtSideNode" Foreground="{DynamicResource FlText}" FontSize="12.5" FontWeight="SemiBold" Margin="0,8,0,0" TextTrimming="CharacterEllipsis" ToolTipService.IsEnabled="False"/>
+                  <TextBlock x:Name="txtSideVersion" Foreground="{DynamicResource FlMuted}" FontSize="10.5" Margin="0,5,0,0"/>
                 </StackPanel>
               </Border>
             </StackPanel>
             <StackPanel Margin="0,32,0,0">
-              <TextBlock Text="导航" Foreground="{StaticResource FlMuted}" FontSize="11" FontWeight="SemiBold" Margin="26,0,0,10"/>
+              <TextBlock Text="导航" Foreground="{DynamicResource FlMuted}" FontSize="11" FontWeight="SemiBold" Margin="26,0,0,10"/>
               <RadioButton x:Name="navDashboard" Style="{StaticResource FlNav}" IsChecked="True" Checked="Nav_Checked"><Grid><Grid.ColumnDefinitions><ColumnDefinition Width="20"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><materialDesign:PackIcon Grid.Column="0" Kind="Speedometer" Width="18" Height="18" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"/><TextBlock Grid.Column="1" Text="仪表盘" Margin="12,0,0,0" VerticalAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"/></Grid></RadioButton>
               <RadioButton x:Name="navProfiles" Style="{StaticResource FlNav}" Checked="Nav_Checked"><Grid><Grid.ColumnDefinitions><ColumnDefinition Width="20"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><materialDesign:PackIcon Grid.Column="0" Kind="Server" Width="18" Height="18" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"/><TextBlock Grid.Column="1" Text="代理" Margin="12,0,0,0" VerticalAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"/></Grid></RadioButton>
               <RadioButton x:Name="navSettings" Style="{StaticResource FlNav}" Checked="Nav_Checked"><Grid><Grid.ColumnDefinitions><ColumnDefinition Width="20"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><materialDesign:PackIcon Grid.Column="0" Kind="SettingsOutline" Width="18" Height="18" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"/><TextBlock Grid.Column="1" Text="设置" Margin="12,0,0,0" VerticalAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"/></Grid></RadioButton>
@@ -94,10 +93,10 @@
         </Border>
         <Grid Grid.Column="1">
           <Grid.RowDefinitions><RowDefinition Height="42"/><RowDefinition Height="*"/></Grid.RowDefinitions>
-          <Grid Grid.Row="0" Background="{StaticResource FlBg}">
-            <TextBlock Text="Orin-v2rayN" Foreground="#FF626B78" FontSize="11.5" VerticalAlignment="Center" Margin="32,0,0,0"/>
+          <Grid Grid.Row="0" Background="{DynamicResource FlBg}">
+            <TextBlock Text="Orin-v2rayN" Foreground="{DynamicResource FlChromeText}" FontSize="11.5" VerticalAlignment="Center" Margin="32,0,0,0"/>
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,8,0">
-              <Button Style="{StaticResource FlRoundButton}" Background="#FF1FB978" Margin="0,0,8,0" Click="QuickCheckUpdate_Click" ToolTip="检查更新" AutomationProperties.Name="检查更新" shell:WindowChrome.IsHitTestVisibleInChrome="True"><materialDesign:PackIcon Kind="Check" Width="18" Height="18"/></Button><Button Style="{StaticResource FlRoundButton}" Background="#FF24282E" Margin="0,0,12,0" Click="QuickReload_Click" ToolTip="重载配置并重启核心" AutomationProperties.Name="重载配置" shell:WindowChrome.IsHitTestVisibleInChrome="True"><materialDesign:PackIcon Kind="Reload" Width="18" Height="18" Foreground="{StaticResource FlSubText}"/></Button><Button Style="{StaticResource FlWinBtn}" Click="Minimize_Click" Content="─" ToolTip="最小化"/>
+              <Button Style="{StaticResource FlRoundButton}" Background="{DynamicResource FlUpdateButton}" Margin="0,0,8,0" Click="QuickCheckUpdate_Click" ToolTip="检查更新" AutomationProperties.Name="检查更新" shell:WindowChrome.IsHitTestVisibleInChrome="True"><materialDesign:PackIcon Kind="Check" Width="18" Height="18"/></Button><Button Style="{StaticResource FlRoundButton}" Background="{DynamicResource FlTopButton}" Margin="0,0,12,0" Click="QuickReload_Click" ToolTip="重载配置并重启核心" AutomationProperties.Name="重载配置" shell:WindowChrome.IsHitTestVisibleInChrome="True"><materialDesign:PackIcon Kind="Reload" Width="18" Height="18" Foreground="{DynamicResource FlSubText}"/></Button><Button Style="{StaticResource FlWinBtn}" Click="Minimize_Click" Content="─" ToolTip="最小化"/>
               <Button x:Name="btnMaximize" Style="{StaticResource FlWinBtn}" Click="Maximize_Click" Content="□" ToolTip="最大化 / 还原"/>
               <Button Style="{StaticResource FlWinBtn}" Click="Close_Click" Content="✕" ToolTip="隐藏到托盘"/>
             </StackPanel>
@@ -110,10 +109,10 @@
             <Grid x:Name="pageAdvanced" Visibility="Collapsed">
               <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
               <DockPanel Grid.Row="0" Margin="0,0,0,12">
-                <StackPanel><TextBlock Text="高级操作" Foreground="{StaticResource FlText}" FontSize="25" FontWeight="Bold"/><TextBlock Text="经典节点管理界面：包含 v2rayN 的全部原有节点与订阅操作" Foreground="{StaticResource FlSubText}" FontSize="12.5" Margin="0,4,0,0"/></StackPanel>
+                <StackPanel><TextBlock Text="高级操作" Foreground="{DynamicResource FlText}" FontSize="25" FontWeight="Bold"/><TextBlock Text="经典节点管理界面：包含 v2rayN 的全部原有节点与订阅操作" Foreground="{DynamicResource FlSubText}" FontSize="12.5" Margin="0,4,0,0"/></StackPanel>
                 <Button DockPanel.Dock="Right" HorizontalAlignment="Right" VerticalAlignment="Center" Style="{StaticResource FlButton}" Click="BackModern_Click" Content="← 返回新版代理页"/>
               </DockPanel>
-              <Border Grid.Row="1" Background="{StaticResource FlCard}" CornerRadius="20" Padding="8"><ContentControl x:Name="advancedProfilesHost"/></Border>
+              <Border Grid.Row="1" Background="{DynamicResource FlCard}" CornerRadius="20" Padding="8"><ContentControl x:Name="advancedProfilesHost"/></Border>
             </Grid>
           </Grid>
         </Grid>
@@ -131,9 +130,9 @@
             </ContextMenu>
           </tb:TaskbarIcon.ContextMenu>
         </tb:TaskbarIcon>
-        <Border x:Name="FlToast" Grid.Column="0" Visibility="Collapsed" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,132" Width="198" Background="#FF1F2329" BorderBrush="#FF3A404A" BorderThickness="1" CornerRadius="14" Padding="12,10" Panel.ZIndex="80">
+        <Border x:Name="FlToast" Grid.Column="0" Visibility="Collapsed" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,132" Width="198" Background="{DynamicResource FlToastBg}" BorderBrush="{DynamicResource FlToastBorder}" BorderThickness="1" CornerRadius="14" Padding="12,10" Panel.ZIndex="80">
           <Border.Effect><DropShadowEffect Color="#FF000000" BlurRadius="24" ShadowDepth="6" Direction="270" Opacity="0.45"/></Border.Effect>
-          <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><Border Width="22" Height="22" CornerRadius="11" Background="{StaticResource FlAccentDim}" VerticalAlignment="Top"><TextBlock Text="i" Foreground="{StaticResource FlAccent}" FontSize="13" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><TextBlock x:Name="FlToastText" Grid.Column="1" Foreground="#FFF4F5F7" FontFamily="Microsoft YaHei UI, Segoe UI" FontSize="12" LineHeight="19" TextWrapping="Wrap" Width="138" Margin="9,0,0,0"/></Grid>
+          <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><Border Width="22" Height="22" CornerRadius="11" Background="{DynamicResource FlAccentDim}" VerticalAlignment="Top"><TextBlock Text="i" Foreground="{DynamicResource FlAccent}" FontSize="13" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><TextBlock x:Name="FlToastText" Grid.Column="1" Foreground="{DynamicResource FlText}" FontFamily="Microsoft YaHei UI, Segoe UI" FontSize="12" LineHeight="19" TextWrapping="Wrap" Width="138" Margin="9,0,0,0"/></Grid>
         </Border>
       </Grid>
     </materialDesign:DialogHost>

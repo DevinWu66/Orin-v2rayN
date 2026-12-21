@@ -31,12 +31,6 @@ public partial class FlDashboardView : UserControl, INotifyPropertyChanged
     private DateTime _lastIpSuccessUtc = DateTime.MinValue;
     private readonly Dictionary<string, ImageSource?> _flagCache = new(StringComparer.OrdinalIgnoreCase);
 
-    private static readonly Brush GreenScoreBrush = FrozenBrush(0x45, 0xD6, 0x9A);
-    private static readonly Brush BlueScoreBrush = FrozenBrush(0x70, 0xAF, 0xFF);
-    private static readonly Brush GoldScoreBrush = FrozenBrush(0xFF, 0xC4, 0x6B);
-    private static readonly Brush RedScoreBrush = FrozenBrush(0xF0, 0x78, 0x70);
-    private static readonly Brush MutedScoreBrush = FrozenBrush(0xA7, 0xAE, 0xBA);
-
     public MainWindowViewModel? Main { get; private set; }
     public event PropertyChangedEventHandler? PropertyChanged;
     public event Action? OpenProfilesRequested;
@@ -46,6 +40,7 @@ public partial class FlDashboardView : UserControl, INotifyPropertyChanged
     {
         InitializeComponent();
         DataContext = this;
+        ThemeManager.ThemeChanged += OnThemeChanged;
         Loaded += (_, _) => EnsureIpTimer();
         IsVisibleChanged += (_, _) =>
         {
@@ -106,8 +101,8 @@ public partial class FlDashboardView : UserControl, INotifyPropertyChanged
 
     public bool IsCoreRunning => _coreRunning;
     public string ServiceStateText => _coreBusy ? "处理中…" : (_coreRunning ? "运行中" : "已停止");
-    public Brush StateBrush => _coreRunning ? new SolidColorBrush(Color.FromRgb(0x45, 0xD6, 0x9A)) : new SolidColorBrush(Color.FromRgb(0x8B, 0x93, 0x9F));
-    public Brush StateBadgeBrush => _coreRunning ? new SolidColorBrush(Color.FromRgb(0x2D, 0x4A, 0x3C)) : new SolidColorBrush(Color.FromRgb(0x25, 0x29, 0x2F));
+    public Brush StateBrush => ThemeBrush(_coreRunning ? "FlGreen" : "FlStoppedText");
+    public Brush StateBadgeBrush => ThemeBrush(_coreRunning ? "FlRunningBadgeBg" : "FlStoppedBadgeBg");
     public double PowerOpacity => _coreRunning ? 1.0 : 0.48;
     public string PowerTooltip => _coreRunning ? "点击停止 v2rayN 内核" : "点击启动 v2rayN 内核";
     public Visibility PowerRunningVisibility => _coreRunning ? Visibility.Visible : Visibility.Collapsed;
@@ -195,11 +190,11 @@ public partial class FlDashboardView : UserControl, INotifyPropertyChanged
         get
         {
             var score = _ipSnapshot?.TrustScore;
-            if (!score.HasValue) return MutedScoreBrush;
-            if (score.Value >= 80) return GreenScoreBrush;
-            if (score.Value >= 50) return BlueScoreBrush;
-            if (score.Value >= 25) return GoldScoreBrush;
-            return RedScoreBrush;
+            if (!score.HasValue) return ThemeBrush("FlSubText");
+            if (score.Value >= 80) return ThemeBrush("FlGreen");
+            if (score.Value >= 50) return ThemeBrush("FlBlue");
+            if (score.Value >= 25) return ThemeBrush("FlGold");
+            return ThemeBrush("FlRed");
         }
     }
 
@@ -235,11 +230,15 @@ public partial class FlDashboardView : UserControl, INotifyPropertyChanged
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
     }
 
-    private static Brush FrozenBrush(byte r, byte g, byte b)
+    private static Brush ThemeBrush(string key)
     {
-        var brush = new SolidColorBrush(Color.FromRgb(r, g, b));
-        brush.Freeze();
-        return brush;
+        return Application.Current?.TryFindResource(key) as Brush ?? Brushes.Transparent;
+    }
+
+    private void OnThemeChanged(object? sender, EventArgs e)
+    {
+        if (Dispatcher.CheckAccess()) RaiseAll();
+        else _ = Dispatcher.BeginInvoke(new Action(RaiseAll));
     }
 
     private void EnsureIpTimer()

@@ -6,9 +6,6 @@
     Background="Transparent" FontFamily="Microsoft YaHei UI, Segoe UI">
   <UserControl.Resources>
     <ResourceDictionary>
-      <ResourceDictionary.MergedDictionaries>
-        <ResourceDictionary Source="/Themes/FlClashTheme.xaml"/>
-      </ResourceDictionary.MergedDictionaries>
     </ResourceDictionary>
   </UserControl.Resources>
 
@@ -20,17 +17,17 @@
 
     <TextBlock Grid.Row="0" Style="{StaticResource FlTitle}" Text="IP查询" Margin="0,0,0,20"/>
 
-    <Border Grid.Row="1" Style="{StaticResource FlCardStyle}" Padding="6" CornerRadius="22" Background="#FF0D1117" ClipToBounds="True">
+    <Border Grid.Row="1" Style="{StaticResource FlCardStyle}" Padding="6" CornerRadius="22" Background="{DynamicResource FlWebBg}" ClipToBounds="True">
       <Grid>
         <wv2:WebView2 x:Name="Browser" Visibility="Collapsed" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Focusable="True"/>
 
-        <Grid x:Name="stateHost" Background="#FF0D1117">
+        <Grid x:Name="stateHost" Background="{DynamicResource FlWebBg}">
           <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Width="440">
-            <Border x:Name="stateIconBadge" Width="56" Height="56" CornerRadius="18" Background="{StaticResource FlAccentDim}" HorizontalAlignment="Center">
-              <materialDesign:PackIcon x:Name="stateIcon" Kind="Web" Width="26" Height="26" Foreground="{StaticResource FlAccent}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            <Border x:Name="stateIconBadge" Width="56" Height="56" CornerRadius="18" Background="{DynamicResource FlAccentDim}" HorizontalAlignment="Center">
+              <materialDesign:PackIcon x:Name="stateIcon" Kind="Web" Width="26" Height="26" Foreground="{DynamicResource FlAccent}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
             </Border>
-            <TextBlock x:Name="stateTitle" Text="正在载入 IP 查询…" Foreground="{StaticResource FlText}" FontSize="17" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,18,0,0"/>
-            <TextBlock x:Name="stateDetail" Text="正在与 ip.net.coffee 建立安全连接" Foreground="{StaticResource FlSubText}" FontFamily="Microsoft YaHei UI, Segoe UI" FontSize="12.5" TextAlignment="Center" TextWrapping="Wrap" LineHeight="21" Margin="0,8,0,0"/>
+            <TextBlock x:Name="stateTitle" Text="正在载入 IP 查询…" Foreground="{DynamicResource FlText}" FontSize="17" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,18,0,0"/>
+            <TextBlock x:Name="stateDetail" Text="正在与 ip.net.coffee 建立安全连接" Foreground="{DynamicResource FlSubText}" FontFamily="Microsoft YaHei UI, Segoe UI" FontSize="12.5" TextAlignment="Center" TextWrapping="Wrap" LineHeight="21" Margin="0,8,0,0"/>
             <Button x:Name="retryButton" Style="{StaticResource FlPrimaryButton}" HorizontalAlignment="Center" Margin="0,20,0,0" Padding="18,8" Visibility="Collapsed" Click="Retry_Click">
               <StackPanel Orientation="Horizontal">
                 <materialDesign:PackIcon Kind="Refresh" Width="15" Height="15" VerticalAlignment="Center"/>

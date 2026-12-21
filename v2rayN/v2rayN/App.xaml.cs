@@ -41,6 +41,8 @@ public partial class App
             return;
         }
 
+        ThemeManager.Initialize();
+
         AppManager.Instance.WindowDialog = new WindowDialog();
 
         AppManager.Instance.InitComponents();

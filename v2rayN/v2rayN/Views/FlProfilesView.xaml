@@ -6,30 +6,27 @@
     Background="Transparent" FontFamily="Microsoft YaHei UI, Segoe UI">
   <UserControl.Resources>
     <ResourceDictionary>
-      <ResourceDictionary.MergedDictionaries>
-        <ResourceDictionary Source="/Themes/FlClashTheme.xaml"/>
-      </ResourceDictionary.MergedDictionaries>
       <BooleanToVisibilityConverter x:Key="BoolToVis"/>
       <conv:DelayColorConverter x:Key="DelayColor"/>
       <Style x:Key="ChipItem" TargetType="ListBoxItem">
-        <Setter Property="Foreground" Value="{StaticResource FlSubText}"/>
+        <Setter Property="Foreground" Value="{DynamicResource FlSubText}"/>
         <Setter Property="Margin" Value="0,0,8,0"/>
         <Setter Property="Cursor" Value="Hand"/>
         <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
         <Setter Property="Template">
           <Setter.Value>
             <ControlTemplate TargetType="ListBoxItem">
-              <Border x:Name="bd" Background="#FF181B1F" BorderBrush="{StaticResource FlBorder}" BorderThickness="1" CornerRadius="14" Padding="14,6">
+              <Border x:Name="bd" Background="{DynamicResource FlCard}" BorderBrush="{DynamicResource FlBorder}" BorderThickness="1" CornerRadius="14" Padding="14,6">
                 <ContentPresenter/>
               </Border>
               <ControlTemplate.Triggers>
                 <Trigger Property="IsSelected" Value="True">
-                  <Setter TargetName="bd" Property="Background" Value="{StaticResource FlAccentDim}"/>
-                  <Setter TargetName="bd" Property="BorderBrush" Value="{StaticResource FlAccent}"/>
-                  <Setter Property="Foreground" Value="{StaticResource FlAccent}"/>
+                  <Setter TargetName="bd" Property="Background" Value="{DynamicResource FlAccentDim}"/>
+                  <Setter TargetName="bd" Property="BorderBrush" Value="{DynamicResource FlAccent}"/>
+                  <Setter Property="Foreground" Value="{DynamicResource FlAccent}"/>
                 </Trigger>
                 <Trigger Property="IsMouseOver" Value="True">
-                  <Setter TargetName="bd" Property="BorderBrush" Value="#FF4A515C"/>
+                  <Setter TargetName="bd" Property="BorderBrush" Value="{DynamicResource FlHoverBorderStrong}"/>
                 </Trigger>
               </ControlTemplate.Triggers>
             </ControlTemplate>
@@ -67,7 +64,7 @@
           <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
             <Grid Width="220" Margin="12,0,0,0">
               <TextBox x:Name="txtSearch" Style="{StaticResource FlInputBox}" Text="{Binding Profiles.ServerFilter, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" KeyDown="Search_KeyDown" ToolTip="按名称、地址、协议过滤节点"/>
-              <TextBlock Text="搜索节点…" Foreground="{StaticResource FlMuted}" FontSize="12.5" Margin="16,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False">
+              <TextBlock Text="搜索节点…" Foreground="{DynamicResource FlMuted}" FontSize="12.5" Margin="16,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False">
                 <TextBlock.Style>
                   <Style TargetType="TextBlock">
                     <Setter Property="Visibility" Value="Collapsed"/>
@@ -111,17 +108,17 @@
               <Border Width="306" Height="148" Margin="0,0,16,16" CornerRadius="18" Cursor="Hand" MouseLeftButtonUp="Card_Click">
                 <Border.Style>
                   <Style TargetType="Border">
-                    <Setter Property="Background" Value="{StaticResource FlCard}"/>
-                    <Setter Property="BorderBrush" Value="{StaticResource FlBorderSoft}"/>
+                    <Setter Property="Background" Value="{DynamicResource FlCard}"/>
+                    <Setter Property="BorderBrush" Value="{DynamicResource FlBorderSoft}"/>
                     <Setter Property="BorderThickness" Value="1"/>
                     <Style.Triggers>
                       <DataTrigger Binding="{Binding IsActive}" Value="True">
-                        <Setter Property="Background" Value="#FF241E1A"/>
-                        <Setter Property="BorderBrush" Value="{StaticResource FlAccent}"/>
+                        <Setter Property="Background" Value="{DynamicResource FlActiveCard}"/>
+                        <Setter Property="BorderBrush" Value="{DynamicResource FlAccent}"/>
                         <Setter Property="BorderThickness" Value="1.5"/>
                       </DataTrigger>
                       <Trigger Property="IsMouseOver" Value="True">
-                        <Setter Property="Background" Value="{StaticResource FlCardHover}"/>
+                        <Setter Property="Background" Value="{DynamicResource FlCardHover}"/>
                       </Trigger>
                     </Style.Triggers>
                   </Style>
@@ -152,10 +149,10 @@
                   </Grid.RowDefinitions>
 
                   <DockPanel Grid.Row="0" LastChildFill="False">
-                    <Border Background="#FF272C33" CornerRadius="8" Padding="9,3" DockPanel.Dock="Left">
-                      <TextBlock Text="{Binding ConfigType}" Foreground="{StaticResource FlSubText}" FontSize="11.5"/>
+                    <Border Background="{DynamicResource FlProtocolBadgeBg}" CornerRadius="8" Padding="9,3" DockPanel.Dock="Left">
+                      <TextBlock Text="{Binding ConfigType}" Foreground="{DynamicResource FlSubText}" FontSize="11.5"/>
                     </Border>
-                    <Border Background="{StaticResource FlAccent}" CornerRadius="9" Padding="8,3" DockPanel.Dock="Right" Visibility="{Binding IsActive, Converter={StaticResource BoolToVis}}">
+                    <Border Background="{DynamicResource FlAccent}" CornerRadius="9" Padding="8,3" DockPanel.Dock="Right" Visibility="{Binding IsActive, Converter={StaticResource BoolToVis}}">
                       <StackPanel Orientation="Horizontal">
                         <materialDesign:PackIcon Kind="Check" Width="11" Height="11" Foreground="White" VerticalAlignment="Center" Margin="0,-1,3,0"/>
                         <TextBlock Text="当前" Foreground="White" FontSize="11" FontWeight="Bold" VerticalAlignment="Center"/>
@@ -163,13 +160,13 @@
                     </Border>
                   </DockPanel>
 
-                  <TextBlock Grid.Row="1" Text="{Binding Remarks}" ToolTip="{Binding Remarks}" Foreground="{StaticResource FlText}" FontSize="16.5" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" Margin="0,8,0,0" VerticalAlignment="Center"/>
+                  <TextBlock Grid.Row="1" Text="{Binding Remarks}" ToolTip="{Binding Remarks}" Foreground="{DynamicResource FlText}" FontSize="16.5" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" Margin="0,8,0,0" VerticalAlignment="Center"/>
 
                   <DockPanel Grid.Row="2" LastChildFill="False">
-                    <TextBlock Text="{Binding Address}" Foreground="{StaticResource FlMuted}" FontSize="11.5" MaxWidth="172" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" DockPanel.Dock="Left"/>
-                    <Border Background="#FF13161A" CornerRadius="10" Padding="9,4" DockPanel.Dock="Right">
+                    <TextBlock Text="{Binding Address}" Foreground="{DynamicResource FlMuted}" FontSize="11.5" MaxWidth="172" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" DockPanel.Dock="Left"/>
+                    <Border Background="{DynamicResource FlPillBg}" CornerRadius="10" Padding="9,4" DockPanel.Dock="Right">
                       <StackPanel Orientation="Horizontal">
-                        <materialDesign:PackIcon Kind="LightningBolt" Width="12" Height="12" Foreground="{StaticResource FlAccent}" VerticalAlignment="Center" Margin="0,-1,5,0"/>
+                        <materialDesign:PackIcon Kind="LightningBolt" Width="12" Height="12" Foreground="{DynamicResource FlAccent}" VerticalAlignment="Center" Margin="0,-1,5,0"/>
                         <TextBlock Text="{Binding DelayVal, TargetNullValue=未测试}" Foreground="{Binding Delay, Converter={StaticResource DelayColor}}" FontSize="11.5" FontWeight="SemiBold" VerticalAlignment="Center"/>
                       </StackPanel>
                     </Border>

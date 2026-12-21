@@ -103,11 +103,11 @@ public partial class MainWindow
 
     private sealed class TrayColorTable : System.Windows.Forms.ProfessionalColorTable
     {
-        private static readonly System.Drawing.Color Bg = System.Drawing.Color.FromArgb(26, 29, 33);
-        private static readonly System.Drawing.Color Hover = System.Drawing.Color.FromArgb(43, 48, 56);
-        private static readonly System.Drawing.Color Border = System.Drawing.Color.FromArgb(58, 64, 74);
+        private static System.Drawing.Color Bg => ThemeManager.IsDark ? System.Drawing.Color.FromArgb(26, 29, 33) : System.Drawing.Color.White;
+        private static System.Drawing.Color Hover => ThemeManager.IsDark ? System.Drawing.Color.FromArgb(43, 48, 56) : System.Drawing.Color.FromArgb(232, 238, 245);
+        private static System.Drawing.Color Border => ThemeManager.IsDark ? System.Drawing.Color.FromArgb(58, 64, 74) : System.Drawing.Color.FromArgb(203, 214, 227);
         public override System.Drawing.Color MenuBorder => Border;
-        public override System.Drawing.Color MenuItemBorder => System.Drawing.Color.FromArgb(255, 106, 42);
+        public override System.Drawing.Color MenuItemBorder => ThemeManager.IsDark ? System.Drawing.Color.FromArgb(255, 106, 42) : System.Drawing.Color.FromArgb(217, 77, 22);
         public override System.Drawing.Color MenuItemSelected => Hover;
         public override System.Drawing.Color MenuItemSelectedGradientBegin => Hover;
         public override System.Drawing.Color MenuItemSelectedGradientEnd => Hover;
@@ -129,8 +129,8 @@ public partial class MainWindow
             var menu = new System.Windows.Forms.ContextMenuStrip
             {
                 Renderer = new System.Windows.Forms.ToolStripProfessionalRenderer(new TrayColorTable()),
-                BackColor = System.Drawing.Color.FromArgb(26, 29, 33),
-                ForeColor = System.Drawing.Color.FromArgb(244, 245, 247),
+                BackColor = ThemeManager.IsDark ? System.Drawing.Color.FromArgb(26, 29, 33) : System.Drawing.Color.White,
+                ForeColor = ThemeManager.IsDark ? System.Drawing.Color.FromArgb(244, 245, 247) : System.Drawing.Color.FromArgb(24, 34, 48),
                 ShowImageMargin = false,
                 ShowCheckMargin = true,
                 Font = new System.Drawing.Font("Microsoft YaHei UI", 9F),
@@ -160,8 +160,12 @@ public partial class MainWindow
     private void BuildTrayMenu(System.Windows.Forms.ContextMenuStrip menu)
     {
         menu.Items.Clear();
-        var fg = System.Drawing.Color.FromArgb(244, 245, 247);
-        var accent = System.Drawing.Color.FromArgb(255, 138, 96);
+        var dark = ThemeManager.IsDark;
+        var bg = dark ? System.Drawing.Color.FromArgb(26, 29, 33) : System.Drawing.Color.White;
+        menu.BackColor = bg;
+        var fg = dark ? System.Drawing.Color.FromArgb(244, 245, 247) : System.Drawing.Color.FromArgb(24, 34, 48);
+        menu.ForeColor = fg;
+        var accent = dark ? System.Drawing.Color.FromArgb(255, 138, 96) : System.Drawing.Color.FromArgb(217, 77, 22);
         System.Windows.Forms.ToolStripMenuItem Make(string text, EventHandler? click = null, bool bold = false, bool danger = false, bool? check = null)
         {
             var it = new System.Windows.Forms.ToolStripMenuItem(text)
@@ -177,7 +181,7 @@ public partial class MainWindow
         void StyleSub(System.Windows.Forms.ToolStripMenuItem parent)
         {
             parent.DropDown.Renderer = menu.Renderer;
-            parent.DropDown.BackColor = System.Drawing.Color.FromArgb(26, 29, 33);
+            parent.DropDown.BackColor = bg;
             parent.DropDown.ForeColor = fg;
             parent.DropDown.Font = new System.Drawing.Font("Microsoft YaHei UI", 9F);
             parent.DropDown.Padding = new System.Windows.Forms.Padding(6, 6, 6, 6);

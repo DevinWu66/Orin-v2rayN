@@ -126,6 +126,7 @@ public partial class ThemeSettingViewModel : MyReactiveObject
         _paletteHelper.SetTheme(theme);
 
         WindowsUtils.SetDarkBorder(Application.Current.MainWindow, CurrentTheme);
+        ThemeManager.ApplyFromConfig();
     }
 
     private void ModifyFontSize()

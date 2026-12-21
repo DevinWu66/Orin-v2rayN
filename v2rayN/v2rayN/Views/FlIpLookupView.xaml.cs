@@ -13,6 +13,33 @@ public partial class FlIpLookupView : UserControl
     public FlIpLookupView()
     {
         InitializeComponent();
+        ThemeManager.ThemeChanged += OnThemeChanged;
+    }
+
+    private void OnThemeChanged(object? sender, EventArgs e)
+    {
+        if (Browser.CoreWebView2 == null) return;
+        if (Dispatcher.CheckAccess()) ApplyPreferredColorScheme();
+        else _ = Dispatcher.BeginInvoke(new Action(ApplyPreferredColorScheme));
+    }
+
+    private static void ApplyPreferredColorScheme(CoreWebView2 core)
+    {
+        try
+        {
+            core.Profile.PreferredColorScheme = ThemeManager.IsDark
+                ? CoreWebView2PreferredColorScheme.Dark
+                : CoreWebView2PreferredColorScheme.Light;
+        }
+        catch
+        {
+            // Older WebView2 runtimes may not support preferred color scheme.
+        }
+    }
+
+    private void ApplyPreferredColorScheme()
+    {
+        if (Browser.CoreWebView2 != null) ApplyPreferredColorScheme(Browser.CoreWebView2);
     }
 
     public Task ActivateAsync()
@@ -42,14 +69,7 @@ public partial class FlIpLookupView : UserControl
             core.Settings.IsZoomControlEnabled = false;
             core.Settings.IsBuiltInErrorPageEnabled = false;
             core.Settings.AreBrowserAcceleratorKeysEnabled = true;
-            try
-            {
-                core.Profile.PreferredColorScheme = CoreWebView2PreferredColorScheme.Dark;
-            }
-            catch
-            {
-                // Older runtimes simply keep the site's default palette.
-            }
+            ApplyPreferredColorScheme(core);
 
             core.NavigationStarting += (_, args) =>
             {

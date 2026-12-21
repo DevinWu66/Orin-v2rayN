@@ -331,6 +331,31 @@ public partial class CheckUpdateViewModel : MyReactiveObject
             {
                 return;
             }
+            // Extra safety: upstream v2rayN packages use a different layout and would replace Orin with the stock UI.
+            var packageCheck = false;
+            try
+            {
+                using var package = System.IO.Compression.ZipFile.OpenRead(fileName);
+                packageCheck = package.Entries.Any(e =>
+                {
+                    var entryName = e.FullName.Replace('\\', '/');
+                    return entryName.StartsWith("Orin-v2rayN/", StringComparison.OrdinalIgnoreCase)
+                        && entryName.EndsWith("/v2rayN.exe", StringComparison.OrdinalIgnoreCase);
+                });
+            }
+            catch (Exception ex)
+            {
+                Logging.SaveLog("OrinUpdatePackageCheck", ex);
+            }
+            if (!packageCheck)
+            {
+                const string rejected = "更新包不是 Orin-v2rayN 发行版，已取消更新以保护当前界面。";
+                await UpdateView(_v2rayN, rejected);
+                NoticeManager.Instance.SendMessageAndEnqueue(rejected);
+                Logging.SaveLog("OrinUpdateRejected: non-Orin package");
+                return;
+            }
+
             if (!Utils.UpgradeAppExists(out var upgradeFileName))
             {
                 await UpdateView(_v2rayN, ResUI.UpgradeAppNotExistTip);

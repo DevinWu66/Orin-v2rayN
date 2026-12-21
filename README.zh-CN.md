@@ -1,8 +1,8 @@
-# Orin-v2rayN v1.1.0
+# Orin-v2rayN v1.1.1
 
 [English](README.md) | **简体中文**
 
-> Orin-v2rayN 是基于 v2rayN 打造的简化版现代 Windows 桌面客户端。它采用简洁的深色 WPF 界面，同时保留原有 v2rayN 后端、配置、订阅、路由、系统代理、TUN 与核心功能。
+> Orin-v2rayN 是基于 v2rayN 打造的简化版现代 Windows 桌面客户端。它采用简洁现代的深色/浅色自适应 WPF 界面，同时保留原有 v2rayN 后端、配置、订阅、路由、系统代理、TUN 与核心功能。
 
 ## 界面预览
 
@@ -32,6 +32,13 @@
 
 ![Orin-v2rayN 设置中心；左侧节点名称已打码](docs/screenshots/settings.png)
 
+## v1.1.1 更新内容
+
+- **界面自动跟随系统深浅色**：新版 Orin 界面会读取 Windows 的深色/浅色设置，并在系统切换时实时更新；原版主题设置中手动选择浅色或深色时也会生效。
+- **内嵌网页同步主题**：应用内 IP查询使用相同的浅色/深色偏好，不再固定为深色。
+- **修复更新后弹出原版界面**：应用内 v2rayN 的更新检查改为指向 `DevinWu66/Orin-v2rayN` 的发行版，并在启动更新器前校验更新包必须包含 Orin-v2rayN 程序；原版 2dust 更新包会被拒绝，避免覆盖自定义界面。
+- **界面截图保持原样**：展示截图无需重新制作。
+
 ## v1.1.0 更新内容
 
 - **新增应用内 IP查询**：位于左侧导航“设置”下方，使用 WebView2 内嵌加载 [ip.net.coffee](https://ip.net.coffee/)，支持应用内浏览、重新载入与错误恢复。
@@ -43,7 +50,7 @@
 
 ## 主要特性
 
-- 简洁的深色 WPF 界面：侧栏导航、仪表盘、节点卡片与设置中心。
+- 简洁的深色/浅色自适应 WPF 界面：侧栏导航、仪表盘、节点卡片与设置中心。
 - 内核启停独立于系统代理与 TUN 状态，实时显示上传/下载速度与节点延迟。
 - 代理页支持订阅分组、节点搜索、卡片式选择、延迟与测速，以及经典高级视图。
 - 托盘图标随系统代理状态变色，提供完整深色右键菜单：系统代理模式、路由模式、TUN、切换节点、重载配置、更新订阅等。
@@ -53,17 +60,17 @@
 
 前往 [GitHub Releases](https://github.com/DevinWu66/Orin-v2rayN/releases/latest) 下载最新版本。
 
-最新发行版文件名：`Orin-v2rayN-v1.1.0-win-x64.zip`
+最新发行版文件名：`Orin-v2rayN-v1.1.1-win-x64.zip`
 
 1. 解压压缩包。
 2. 保持 `bin` 目录与 `v2rayN.exe` 位于同一目录。
 3. 运行 `v2rayN.exe`。首次运行会在程序目录下创建 `guiConfigs` 保存配置。
 4. 校验文件完整性：下载发行版中的 `SHA256SUMS.txt`，核对压缩包的 SHA-256。
 
-v1.1.0 压缩包 SHA-256：
+v1.1.1 压缩包 SHA-256：
 
 ```text
-72642854247152e950f6502712a67dbb2c66638dd8e350c110f61c5aa6147cc1  Orin-v2rayN-v1.1.0-win-x64.zip
+f476850a76010c3d7bf853b438dbd156dac5a5f7c927dc04729d98d749694edf  Orin-v2rayN-v1.1.1-win-x64.zip
 ```
 
 > 应用内 IP查询页面依赖 Microsoft Edge WebView2 Runtime；Windows 11 及较新的 Windows 10 已预装。其余后端核心与 .NET 运行时已包含在自包含发行版中。

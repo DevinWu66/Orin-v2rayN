@@ -96,7 +96,8 @@ public sealed class CoreInfoManager
 
     private void InitCoreInfo()
     {
-        var urlN = GetCoreUrl(ECoreType.v2rayN);
+        // Orin-v2rayN is a custom frontend fork. Never update the GUI from upstream 2dust/v2rayN.
+        var urlN = $"{Global.GithubUrl}/DevinWu66/Orin-v2rayN/releases";
         var urlXray = GetCoreUrl(ECoreType.Xray);
         var urlMihomo = GetCoreUrl(ECoreType.mihomo);
         var urlSingbox = GetCoreUrl(ECoreType.sing_box);
@@ -106,16 +107,9 @@ public sealed class CoreInfoManager
             new CoreInfo
                 {
                     CoreType = ECoreType.v2rayN,
-                    Url = GetCoreUrl(ECoreType.v2rayN),
+                    Url = urlN,
                     ReleaseApiUrl = urlN.Replace(Global.GithubUrl, Global.GithubApiUrl),
-                    DownloadUrlWin64 = urlN + "/download/{0}/v2rayN-windows-64.zip",
-                    DownloadUrlWinArm64 = urlN + "/download/{0}/v2rayN-windows-arm64.zip",
-                    DownloadUrlLinux64 = urlN + "/download/{0}/v2rayN-linux-64.zip",
-                    DownloadUrlLinuxArm64 = urlN + "/download/{0}/v2rayN-linux-arm64.zip",
-                    DownloadUrlLinuxRiscV64 = urlN + "/download/{0}/v2rayN-linux-riscv64.zip",
-                    DownloadUrlLinuxLoong64 = urlN + "/download/{0}/v2rayN-linux-loong64.zip",
-                    DownloadUrlOSX64 = urlN + "/download/{0}/v2rayN-macos-64.zip",
-                    DownloadUrlOSXArm64 = urlN + "/download/{0}/v2rayN-macos-arm64.zip",
+                    DownloadUrlWin64 = urlN + "/download/{0}/Orin-v2rayN-{0}-win-x64.zip",
                 },
 
                 new CoreInfo
