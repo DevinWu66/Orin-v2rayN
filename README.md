@@ -1,4 +1,4 @@
-# Orin-v2rayN v1.2.0
+# Orin-v2rayN v1.3.0
 
 **English** | [简体中文](README.zh-CN.md)
 
@@ -23,6 +23,21 @@
 ### Settings
 
 ![Orin-v2rayN settings hub with grouped controls; the sidebar node name is mosaicked](docs/screenshots/settings.png)
+
+## What's new in v1.3.0
+
+- **Redesigned modern UI** while retaining original charcoal + warm-orange dark identity and the bright power button in both running and stopped states. Light mode keeps the airy daylight palette.
+- **Animated aurora backdrop**: cached blue/cyan radial light textures drift across the entire window on smooth opposing paths. Runs around 24 fps only while the window is active and visible; pauses when hidden or deactivated. Hardware rendering is used for the modern UI.
+- **Fluid interactions**:
+  - Pointer-reactive subtle card tilt with spring return and a faint cool-white radial reflection.
+  - High-damping capsule-to-panel morph for the routing selector.
+  - Single-layer shared-element card → node detail bottom-sheet transition with staged content reveal.
+  - Draggable bottom sheet with rubber-band damping, velocity projection, spring snap anchors and dismiss gesture.
+  - Button press compression to 0.96 with inner shading and damped overshoot on release.
+- **SpringCascade list entrance**: first visible wave (up to 18 children) is pre-hidden before paint and fades/slides upward once with staggered delay. No initial flash or repeated fade.
+- **Live latency sync**: dashboard “当前延迟” follows the running node's live delay value; real-connection tests started from the proxy page update the dashboard immediately.
+- Optional rotating conic borders / breathing card backlight from an earlier prototype were removed by design.
+- Removed bottom-sheet instructional hint and avoided aggressive memory-tuning experiments; retained efficient hardware rendering and low-frequency ambient animation.
 
 ## What's new in v1.2.0
 
