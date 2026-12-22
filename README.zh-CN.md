@@ -74,17 +74,17 @@
 
 前往 [GitHub Releases](https://github.com/DevinWu66/Orin-v2rayN/releases/latest) 下载最新版本。
 
-最新发行版文件名：`Orin-v2rayN-v1.2.0-win-x64.zip`
+最新发行版文件名：`Orin-v2rayN-v1.3.0-win-x64.zip`
 
 1. 解压压缩包。
 2. 保持 `bin` 目录与 `v2rayN.exe` 位于同一目录。
 3. 运行 `v2rayN.exe`。首次运行会在程序目录下创建 `guiConfigs` 保存配置。
 4. 校验文件完整性：下载发行版中的 `SHA256SUMS.txt`，核对压缩包的 SHA-256。
 
-v1.2.0 压缩包 SHA-256：
+v1.3.0 压缩包 SHA-256：
 
 ```text
-e610fdfb55403830c881f476bb0b43a6416d9144469996b6cad82d242619f12b  Orin-v2rayN-v1.2.0-win-x64.zip
+3ca0ed3931c0cb5d5ed81932b3de0987da3e9f07c5032eabd17c95b68b7f2e32  Orin-v2rayN-v1.3.0-win-x64.zip
 ```
 
 > 应用内 IP查询页面依赖 Microsoft Edge WebView2 Runtime；Windows 11 及较新的 Windows 10 已预装。其余后端核心与 .NET 运行时已包含在自包含发行版中。
