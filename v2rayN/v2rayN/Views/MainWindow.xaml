@@ -25,7 +25,7 @@
           <Setter Property="FontSize" Value="14"/>
           <Setter Property="FontWeight" Value="SemiBold"/>
           <Setter Property="FontFamily" Value="Microsoft YaHei UI, Segoe UI"/>
-          <Setter Property="Height" Value="46"/>
+          <Setter Property="Height" Value="48"/>
           <Setter Property="Margin" Value="10,2"/>
           <Setter Property="Cursor" Value="Hand"/>
           <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
@@ -34,16 +34,16 @@
             <Setter.Value>
               <ControlTemplate TargetType="RadioButton">
                 <Grid>
-                  <Border x:Name="bd" Background="{TemplateBinding Background}" CornerRadius="13" Padding="16,0">
+                  <Border x:Name="bd" Background="{TemplateBinding Background}" CornerRadius="14" Padding="16,0">
                     <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Stretch"/>
                   </Border>
-                  <Border x:Name="indicator" Width="3" Height="20" CornerRadius="1.5" HorizontalAlignment="Left" Margin="1,0,0,0" Background="{DynamicResource FlAccent}" Visibility="Collapsed"/>
+                  <Border x:Name="indicator" Width="4" Height="22" CornerRadius="2" HorizontalAlignment="Left" Margin="1,0,0,0" Background="{DynamicResource FlAccent}" Visibility="Collapsed"/>
                 </Grid>
                 <ControlTemplate.Triggers>
                   <Trigger Property="IsChecked" Value="True">
                     <Setter TargetName="bd" Property="Background" Value="{DynamicResource FlNavSelected}"/>
                     <Setter TargetName="indicator" Property="Visibility" Value="Visible"/>
-                    <Setter Property="Foreground" Value="{DynamicResource FlText}"/>
+                    <Setter Property="Foreground" Value="{DynamicResource FlAccent}"/>
                   </Trigger>
                   <Trigger Property="IsMouseOver" Value="True">
                     <Setter TargetName="bd" Property="Background" Value="{DynamicResource FlNavHover}"/>
@@ -63,18 +63,50 @@
       </ResourceDictionary>
     </Window.Resources>
     <materialDesign:DialogHost Identifier="RootDialog" CloseOnClickAway="True" Style="{StaticResource MaterialDesignEmbeddedDialogHost}">
-      <Grid Background="{DynamicResource FlBg}">
-        <Grid.ColumnDefinitions><ColumnDefinition Width="222"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-        <Border Grid.Column="0" Background="{DynamicResource FlSidebar}" BorderBrush="{DynamicResource FlSidebarBorder}" BorderThickness="0,0,1,0">
+      <Grid>
+        <Grid.Background>
+          <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="{DynamicResource FlBackdropStartColor}" Offset="0"/>
+            <GradientStop Color="{DynamicResource FlBackdropEndColor}" Offset="1"/>
+          </LinearGradientBrush>
+        </Grid.Background>
+        <Grid.ColumnDefinitions><ColumnDefinition Width="244"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+        <!-- Flowing aurora backdrop: cached radial light textures moved at a low ambient frame rate; no live blur. -->
+        <Canvas x:Name="AmbientFlow" Grid.ColumnSpan="2" ClipToBounds="True" IsHitTestVisible="False">
+
+          <Ellipse Width="760" Height="760" Canvas.Left="-250" Canvas.Top="-300" IsHitTestVisible="False">
+            <Ellipse.Fill>
+              <RadialGradientBrush>
+                <GradientStop Color="#3D4F8FFF" Offset="0"/>
+                <GradientStop Color="#205AA7FF" Offset="0.48"/>
+                <GradientStop Color="#004F8FFF" Offset="1"/>
+              </RadialGradientBrush>
+            </Ellipse.Fill>
+            <Ellipse.RenderTransform><TranslateTransform x:Name="OrbATranslate"/></Ellipse.RenderTransform>
+            <Ellipse.CacheMode><BitmapCache RenderAtScale="0.72" SnapsToDevicePixels="False" EnableClearType="False"/></Ellipse.CacheMode>
+          </Ellipse>
+          <Ellipse Width="620" Height="620" Canvas.Left="830" Canvas.Top="520" IsHitTestVisible="False">
+            <Ellipse.Fill>
+              <RadialGradientBrush>
+                <GradientStop Color="#3322D3EE" Offset="0"/>
+                <GradientStop Color="#1A38BDF8" Offset="0.5"/>
+                <GradientStop Color="#0022D3EE" Offset="1"/>
+              </RadialGradientBrush>
+            </Ellipse.Fill>
+            <Ellipse.RenderTransform><TranslateTransform x:Name="OrbBTranslate"/></Ellipse.RenderTransform>
+            <Ellipse.CacheMode><BitmapCache RenderAtScale="0.72" SnapsToDevicePixels="False" EnableClearType="False"/></Ellipse.CacheMode>
+          </Ellipse>
+        </Canvas>
+        <Border Grid.Column="0" Background="{DynamicResource FlSidebar}" BorderBrush="{DynamicResource FlSidebarBorder}" BorderThickness="0,0,1,0" Panel.ZIndex="2">
           <DockPanel LastChildFill="True">
-            <StackPanel DockPanel.Dock="Top" Margin="24,28,18,0">
+            <StackPanel DockPanel.Dock="Top" Margin="26,30,18,0">
               <StackPanel Orientation="Horizontal">
-                <Border Width="38" Height="38" CornerRadius="12" Background="{DynamicResource FlAccent}"><materialDesign:PackIcon Kind="LightningBolt" Width="22" Height="22" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
-                <StackPanel Margin="11,0,0,0" VerticalAlignment="Center"><TextBlock Text="Orin-v2rayN" Foreground="{DynamicResource FlText}" FontSize="17" FontWeight="Bold"/><TextBlock Text="SIMPLE UI" Foreground="{DynamicResource FlMuted}" FontSize="9.5" FontWeight="SemiBold" Margin="0,1,0,0"/></StackPanel>
+                <Border Width="40" Height="40" CornerRadius="14" Background="{DynamicResource FlAccent}"><materialDesign:PackIcon Kind="LightningBolt" Width="22" Height="22" Foreground="{DynamicResource FlOnAccent}" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                <StackPanel Margin="11,0,0,0" VerticalAlignment="Center"><TextBlock Text="Orin-v2rayN" Foreground="{DynamicResource FlText}" FontSize="18" FontWeight="Bold"/><TextBlock Text="ORIN DESKTOP" Foreground="{DynamicResource FlMuted}" FontSize="9" FontWeight="SemiBold" Margin="0,1,0,0"/></StackPanel>
               </StackPanel>
             </StackPanel>
             <StackPanel DockPanel.Dock="Bottom" Margin="16,0,16,18">
-              <Border Background="{DynamicResource FlCard}" CornerRadius="16" Padding="14,12" Margin="0,0,0,12">
+              <Border Background="{DynamicResource FlCard}" BorderBrush="{DynamicResource FlBorderSoft}" BorderThickness="1" CornerRadius="18" Padding="15,13" Margin="0,0,0,12">
                 <StackPanel>
                   <StackPanel Orientation="Horizontal"><Ellipse x:Name="sideDot" Width="8" Height="8" Fill="{DynamicResource FlGreen}" VerticalAlignment="Center" Margin="0,0,8,0"/><TextBlock Text="v2rayN 后端" Foreground="{DynamicResource FlSubText}" FontSize="11.5" FontWeight="SemiBold"/></StackPanel>
                   <TextBlock x:Name="txtSideNode" Foreground="{DynamicResource FlText}" FontSize="12.5" FontWeight="SemiBold" Margin="0,8,0,0" TextTrimming="CharacterEllipsis" ToolTipService.IsEnabled="False"/>
@@ -82,19 +114,19 @@
                 </StackPanel>
               </Border>
             </StackPanel>
-            <StackPanel Margin="0,32,0,0">
-              <TextBlock Text="导航" Foreground="{DynamicResource FlMuted}" FontSize="11" FontWeight="SemiBold" Margin="26,0,0,10"/>
-              <RadioButton x:Name="navDashboard" Style="{StaticResource FlNav}" IsChecked="True" Checked="Nav_Checked"><Grid><Grid.ColumnDefinitions><ColumnDefinition Width="20"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><materialDesign:PackIcon Grid.Column="0" Kind="Speedometer" Width="18" Height="18" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"/><TextBlock Grid.Column="1" Text="仪表盘" Margin="12,0,0,0" VerticalAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"/></Grid></RadioButton>
-              <RadioButton x:Name="navProfiles" Style="{StaticResource FlNav}" Checked="Nav_Checked"><Grid><Grid.ColumnDefinitions><ColumnDefinition Width="20"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><materialDesign:PackIcon Grid.Column="0" Kind="Server" Width="18" Height="18" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"/><TextBlock Grid.Column="1" Text="代理" Margin="12,0,0,0" VerticalAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"/></Grid></RadioButton>
-              <RadioButton x:Name="navSettings" Style="{StaticResource FlNav}" Checked="Nav_Checked"><Grid><Grid.ColumnDefinitions><ColumnDefinition Width="20"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><materialDesign:PackIcon Grid.Column="0" Kind="SettingsOutline" Width="18" Height="18" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"/><TextBlock Grid.Column="1" Text="设置" Margin="12,0,0,0" VerticalAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"/></Grid></RadioButton>
-              <RadioButton x:Name="navIpLookup" Style="{StaticResource FlNav}" Checked="Nav_Checked"><Grid><Grid.ColumnDefinitions><ColumnDefinition Width="20"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><materialDesign:PackIcon Grid.Column="0" Kind="Web" Width="18" Height="18" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"/><TextBlock Grid.Column="1" Text="IP查询" Margin="12,0,0,0" VerticalAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"/></Grid></RadioButton>
+            <StackPanel Margin="0,34,0,0">
+              <TextBlock Text="导航" Foreground="{DynamicResource FlMuted}" FontSize="11" FontWeight="SemiBold" Margin="28,0,0,10"/>
+              <RadioButton x:Name="navDashboard" Style="{StaticResource FlNav}" IsChecked="True" Checked="Nav_Checked"><Grid><Grid.ColumnDefinitions><ColumnDefinition Width="20"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><materialDesign:PackIcon Grid.Column="0" Kind="ViewDashboardOutline" Width="19" Height="18" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"/><TextBlock Grid.Column="1" Text="仪表盘" Margin="12,0,0,0" VerticalAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"/></Grid></RadioButton>
+              <RadioButton x:Name="navProfiles" Style="{StaticResource FlNav}" Checked="Nav_Checked"><Grid><Grid.ColumnDefinitions><ColumnDefinition Width="20"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><materialDesign:PackIcon Grid.Column="0" Kind="ServerNetwork" Width="19" Height="18" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"/><TextBlock Grid.Column="1" Text="代理" Margin="12,0,0,0" VerticalAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"/></Grid></RadioButton>
+              <RadioButton x:Name="navSettings" Style="{StaticResource FlNav}" Checked="Nav_Checked"><Grid><Grid.ColumnDefinitions><ColumnDefinition Width="20"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><materialDesign:PackIcon Grid.Column="0" Kind="CogOutline" Width="19" Height="18" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"/><TextBlock Grid.Column="1" Text="设置" Margin="12,0,0,0" VerticalAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"/></Grid></RadioButton>
+              <RadioButton x:Name="navIpLookup" Style="{StaticResource FlNav}" Checked="Nav_Checked"><Grid><Grid.ColumnDefinitions><ColumnDefinition Width="20"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><materialDesign:PackIcon Grid.Column="0" Kind="Earth" Width="19" Height="18" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"/><TextBlock Grid.Column="1" Text="IP查询" Margin="12,0,0,0" VerticalAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"/></Grid></RadioButton>
             </StackPanel>
           </DockPanel>
         </Border>
-        <Grid Grid.Column="1">
-          <Grid.RowDefinitions><RowDefinition Height="42"/><RowDefinition Height="*"/></Grid.RowDefinitions>
-          <Grid Grid.Row="0" Background="{DynamicResource FlBg}">
-            <TextBlock Text="Orin-v2rayN" Foreground="{DynamicResource FlChromeText}" FontSize="11.5" VerticalAlignment="Center" Margin="32,0,0,0"/>
+        <Grid Grid.Column="1" ClipToBounds="True">
+          <Grid.RowDefinitions><RowDefinition Height="44"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+          <Grid Grid.Row="0" Background="Transparent">
+            <TextBlock Text="ORIN  /  DESKTOP" Foreground="{DynamicResource FlChromeText}" FontSize="10.5" FontWeight="SemiBold" VerticalAlignment="Center" Margin="32,0,0,0"/>
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,8,0">
               <Button Style="{StaticResource FlRoundButton}" Background="{DynamicResource FlUpdateButton}" Margin="0,0,8,0" Click="QuickCheckUpdate_Click" ToolTip="检查更新" AutomationProperties.Name="检查更新" shell:WindowChrome.IsHitTestVisibleInChrome="True"><materialDesign:PackIcon Kind="Check" Width="18" Height="18"/></Button><Button Style="{StaticResource FlRoundButton}" Background="{DynamicResource FlTopButton}" Margin="0,0,12,0" Click="QuickReload_Click" ToolTip="重载配置并重启核心" AutomationProperties.Name="重载配置" shell:WindowChrome.IsHitTestVisibleInChrome="True"><materialDesign:PackIcon Kind="Reload" Width="18" Height="18" Foreground="{DynamicResource FlSubText}"/></Button><Button Style="{StaticResource FlWinBtn}" Click="Minimize_Click" Content="─" ToolTip="最小化"/>
               <Button x:Name="btnMaximize" Style="{StaticResource FlWinBtn}" Click="Maximize_Click" Content="□" ToolTip="最大化 / 还原"/>

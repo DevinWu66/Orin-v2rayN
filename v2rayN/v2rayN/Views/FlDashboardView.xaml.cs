@@ -6,6 +6,7 @@ using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 using System.Windows.Media;
+using System.Windows.Media.Animation;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 using ServiceLib.Enums;
@@ -30,6 +31,7 @@ public partial class FlDashboardView : UserControl, INotifyPropertyChanged
     private string _observedRunning = string.Empty;
     private DateTime _lastIpSuccessUtc = DateTime.MinValue;
     private readonly Dictionary<string, ImageSource?> _flagCache = new(StringComparer.OrdinalIgnoreCase);
+    private readonly HashSet<ProfileItemModel> _observedProfileItems = new();
 
     public MainWindowViewModel? Main { get; private set; }
     public event PropertyChangedEventHandler? PropertyChanged;
@@ -61,6 +63,7 @@ public partial class FlDashboardView : UserControl, INotifyPropertyChanged
         {
             _profiles.PropertyChanged -= OnModelChanged;
             _profiles.ProfileItems.CollectionChanged -= OnCollectionChanged;
+            DetachProfileItemSubscriptions();
         }
         _status = status;
         _profiles = profiles;
@@ -68,6 +71,7 @@ public partial class FlDashboardView : UserControl, INotifyPropertyChanged
         _status.PropertyChanged += OnModelChanged;
         _profiles.PropertyChanged += OnModelChanged;
         _profiles.ProfileItems.CollectionChanged += OnCollectionChanged;
+        AttachProfileItemSubscriptions();
         _observedRunning = _status.RunningServerDisplay ?? string.Empty;
         _firstRefreshDone = false;
         DataContext = null;
@@ -77,7 +81,35 @@ public partial class FlDashboardView : UserControl, INotifyPropertyChanged
         _ = RefreshIpInfoAsync();
     }
 
-    private void OnCollectionChanged(object? sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e) => RaiseAll();
+    private void OnCollectionChanged(object? sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+    {
+        AttachProfileItemSubscriptions();
+        RaiseAll();
+    }
+    private void AttachProfileItemSubscriptions()
+    {
+        DetachProfileItemSubscriptions();
+        if (_profiles == null) return;
+        foreach (var item in _profiles.ProfileItems)
+        {
+            item.PropertyChanged += OnProfileItemChanged;
+            _observedProfileItems.Add(item);
+        }
+    }
+
+    private void DetachProfileItemSubscriptions()
+    {
+        foreach (var item in _observedProfileItems) item.PropertyChanged -= OnProfileItemChanged;
+        _observedProfileItems.Clear();
+    }
+
+    private void OnProfileItemChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (sender is not ProfileItemModel item || !item.IsActive) return;
+        if (e.PropertyName is nameof(ProfileItemModel.Delay) or nameof(ProfileItemModel.DelayVal))
+            RaiseAll();
+    }
+
     private void OnModelChanged(object? sender, PropertyChangedEventArgs e)
     {
         if (ReferenceEquals(sender, _status) && e.PropertyName == nameof(StatusBarViewModel.RunningServerDisplay))
@@ -103,10 +135,10 @@ public partial class FlDashboardView : UserControl, INotifyPropertyChanged
     public string ServiceStateText => _coreBusy ? "处理中…" : (_coreRunning ? "运行中" : "已停止");
     public Brush StateBrush => ThemeBrush(_coreRunning ? "FlGreen" : "FlStoppedText");
     public Brush StateBadgeBrush => ThemeBrush(_coreRunning ? "FlRunningBadgeBg" : "FlStoppedBadgeBg");
-    public double PowerOpacity => _coreRunning ? 1.0 : 0.48;
+    public double PowerOpacity => 1.0;
     public string PowerTooltip => _coreRunning ? "点击停止 v2rayN 内核" : "点击启动 v2rayN 内核";
-    public Visibility PowerRunningVisibility => _coreRunning ? Visibility.Visible : Visibility.Collapsed;
-    public Visibility PowerStoppedVisibility => _coreRunning ? Visibility.Collapsed : Visibility.Visible;
+    public Visibility PowerRunningVisibility => Visibility.Visible;
+    public Visibility PowerStoppedVisibility => Visibility.Collapsed;
     public string NodeType
     {
         get
@@ -130,6 +162,9 @@ public partial class FlDashboardView : UserControl, INotifyPropertyChanged
         get
         {
             if (!_coreRunning) return "内核已停止 · 点击电源按钮启动";
+            // The profile card and dashboard share the same live DelayVal of the running node.
+            var active = _profiles?.ProfileItems.FirstOrDefault(item => item.IsActive);
+            if (active != null && !string.IsNullOrWhiteSpace(active.DelayVal)) return $"当前延迟: {active.DelayVal} ms";
             var info = _status?.RunningInfoDisplay;
             if (!string.IsNullOrWhiteSpace(info)) return info!;
             var raw = _status?.RunningServerDisplay ?? string.Empty;
@@ -414,16 +449,89 @@ public partial class FlDashboardView : UserControl, INotifyPropertyChanged
         }
     }
 
+    private bool _routingOpen;
+    private int _routingMorphGeneration;
+
     private void RoutingSelector_Click(object sender, RoutedEventArgs e)
     {
-        routingPopup.IsOpen = !routingPopup.IsOpen;
+        if (_routingOpen) CloseRoutingMorph();
+        else OpenRoutingMorph();
+    }
+
+    private void OpenRoutingMorph()
+    {
+        if (_routingOpen) return;
+        _routingOpen = true;
+        _routingMorphGeneration++;
+        double startWidth = Math.Max(140, routingSelector.ActualWidth);
+        double startHeight = Math.Max(36, routingSelector.ActualHeight);
+        double targetWidth = Math.Max(startWidth + 28, 368);
+        double targetHeight = Math.Clamp(54 + Math.Max(1, routingList.Items.Count) * 38, 138, 318);
+        var startRadius = new CornerRadius(18);
+        var targetRadius = new CornerRadius(22);
+        var fluid = new ExponentialEase { Exponent = 4, EasingMode = EasingMode.EaseOut };
+
+        routingMorphPanel.BeginAnimation(FrameworkElement.WidthProperty, null);
+        routingMorphPanel.BeginAnimation(FrameworkElement.HeightProperty, null);
+        routingMorphPanel.BeginAnimation(Border.CornerRadiusProperty, null);
+        routingMorphContent.BeginAnimation(OpacityProperty, null);
+        routingMorphContent.Opacity = 0;
+        routingMorphPanel.Width = startWidth;
+        routingMorphPanel.Height = startHeight;
+        routingMorphPanel.CornerRadius = startRadius;
+        routingPopup.HorizontalOffset = 0;
+        routingPopup.VerticalOffset = 0;
+        routingPopup.IsOpen = true;
+
+        var duration = TimeSpan.FromMilliseconds(390);
+        routingMorphPanel.BeginAnimation(FrameworkElement.WidthProperty, new DoubleAnimation(startWidth, targetWidth, duration) { EasingFunction = fluid });
+        routingMorphPanel.BeginAnimation(FrameworkElement.HeightProperty, new DoubleAnimation(startHeight, targetHeight, duration) { EasingFunction = fluid });
+        routingMorphPanel.BeginAnimation(Border.CornerRadiusProperty, new CornerRadiusAnimation { From = startRadius, To = targetRadius, Duration = duration, EasingFunction = fluid });
+        routingMorphContent.BeginAnimation(OpacityProperty, new DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(190))
+        {
+            BeginTime = TimeSpan.FromMilliseconds(155), EasingFunction = new QuadraticEase { EasingMode = EasingMode.EaseOut }
+        });
+    }
+
+    private void CloseRoutingMorph()
+    {
+        if (!_routingOpen) return;
+        _routingOpen = false;
+        var generation = ++_routingMorphGeneration;
+        double currentWidth = routingMorphPanel.ActualWidth;
+        double currentHeight = routingMorphPanel.ActualHeight;
+        var currentRadius = routingMorphPanel.CornerRadius;
+        double targetWidth = Math.Max(140, routingSelector.ActualWidth);
+        double targetHeight = Math.Max(36, routingSelector.ActualHeight);
+        var fluid = new ExponentialEase { Exponent = 3.2, EasingMode = EasingMode.EaseOut };
+        var duration = TimeSpan.FromMilliseconds(245);
+        routingMorphContent.BeginAnimation(OpacityProperty, new DoubleAnimation(0, TimeSpan.FromMilliseconds(110)));
+        routingMorphPanel.BeginAnimation(FrameworkElement.HeightProperty, new DoubleAnimation(currentHeight, targetHeight, duration) { EasingFunction = fluid });
+        routingMorphPanel.BeginAnimation(Border.CornerRadiusProperty, new CornerRadiusAnimation { From = currentRadius, To = new CornerRadius(18), Duration = duration, EasingFunction = fluid });
+        var finish = new DoubleAnimation(currentWidth, targetWidth, duration) { EasingFunction = fluid };
+        finish.Completed += (_, _) =>
+        {
+            if (generation == _routingMorphGeneration && !_routingOpen) routingPopup.IsOpen = false;
+        };
+        routingMorphPanel.BeginAnimation(FrameworkElement.WidthProperty, finish);
+    }
+
+    private void RoutingPopup_Closed(object? sender, EventArgs e)
+    {
+        _routingOpen = false;
+        _routingMorphGeneration++;
+        routingMorphPanel.BeginAnimation(FrameworkElement.WidthProperty, null);
+        routingMorphPanel.BeginAnimation(FrameworkElement.HeightProperty, null);
+        routingMorphPanel.BeginAnimation(Border.CornerRadiusProperty, null);
+        routingMorphContent.BeginAnimation(OpacityProperty, null);
+        routingMorphContent.Opacity = 0;
     }
 
     private void RoutingList_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
-        if (routingPopup.IsOpen && routingList.SelectedItem != null)
+        if (_routingOpen && routingPopup.IsOpen && routingList.SelectedItem != null)
         {
-            routingPopup.IsOpen = false;
+            CloseRoutingMorph();
         }
     }
 

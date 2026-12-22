@@ -12,8 +12,8 @@ internal enum AppThemeVariant
 }
 
 /// <summary>
-/// Applies the dark/light palette used by Orin's modern Fl views.
-/// FollowSystem listens to Windows personalisation changes; explicit Dark/Light choices are honoured too.
+/// Orin Clear design tokens. The modern Fl views use the application-wide dynamic palette;
+/// FollowSystem tracks Windows personalisation live and explicit Light/Dark choices still win.
 /// </summary>
 internal static class ThemeManager
 {
@@ -39,6 +39,8 @@ internal static class ThemeManager
         ["FlAccentHover"] = "#FFFF7F48",
         ["FlAccentPressed"] = "#FFE95A1D",
         ["FlAccentDim"] = "#FF35231A",
+        ["FlOnAccent"] = "#FFFFFFFF",
+        ["FlAccentGlow"] = "#3D4F8FFF",
         ["FlText"] = "#FFF4F5F7",
         ["FlSubText"] = "#FFA7AEBA",
         ["FlMuted"] = "#FF77808D",
@@ -82,68 +84,76 @@ internal static class ThemeManager
 
     private static readonly IReadOnlyDictionary<string, string> LightPalette = new Dictionary<string, string>
     {
-        ["FlBg"] = "#FFF2F5F9",
-        ["FlSidebar"] = "#FFFBFCFE",
-        ["FlCard"] = "#FFFFFFFF",
-        ["FlCardHover"] = "#FFF2F5FA",
-        ["FlCardSoft"] = "#FFF7F9FC",
-        ["FlBorder"] = "#FFD5DEE9",
-        ["FlBorderSoft"] = "#FFE3E9F1",
-        ["FlAccent"] = "#FFD94D16",
-        ["FlAccentHover"] = "#FFE85D25",
-        ["FlAccentPressed"] = "#FFC0410D",
-        ["FlAccentDim"] = "#FFFFEEE2",
-        ["FlText"] = "#FF182230",
-        ["FlSubText"] = "#FF4F6073",
-        ["FlMuted"] = "#FF64748B",
-        ["FlGreen"] = "#FF12805C",
-        ["FlGold"] = "#FFB5740A",
-        ["FlBlue"] = "#FF256FC7",
-        ["FlRed"] = "#FFCF4B4B",
-        ["FlInput"] = "#FFF7F9FC",
-        ["FlButtonHoverBg"] = "#FFEAF0F6",
-        ["FlButtonHoverBorder"] = "#FFB8C6D6",
-        ["FlSelectHoverBorder"] = "#FF9CAEC1",
-        ["FlHoverBorderStrong"] = "#FFA9B9CB",
-        ["FlControlHoverBorder"] = "#FF93A6BB",
-        ["FlSwitchTrackOff"] = "#FFCDD7E2",
+        ["FlBg"] = "#FFF3F7FC",
+        ["FlSidebar"] = "#D9FFFFFF",
+        ["FlCard"] = "#FFFCFFFF",
+        ["FlCardHover"] = "#FFF1F6FD",
+        ["FlCardSoft"] = "#FFF5F8FD",
+        ["FlBorder"] = "#FFD5E0EE",
+        ["FlBorderSoft"] = "#FFE3EBF5",
+        ["FlAccent"] = "#FF1F63D6",
+        ["FlAccentHover"] = "#FF3578EA",
+        ["FlAccentPressed"] = "#FF174FB3",
+        ["FlAccentDim"] = "#FFE5F0FF",
+        ["FlOnAccent"] = "#FFFFFFFF",
+        ["FlAccentGlow"] = "#241F63D6",
+        ["FlText"] = "#FF152238",
+        ["FlSubText"] = "#FF4E6079",
+        ["FlMuted"] = "#FF6A7C93",
+        ["FlGreen"] = "#FF0E9270",
+        ["FlGold"] = "#FFB87A0A",
+        ["FlBlue"] = "#FF1F6FD1",
+        ["FlRed"] = "#FFD44B5A",
+        ["FlInput"] = "#FFF5F8FD",
+        ["FlButtonHoverBg"] = "#FFEAF1FB",
+        ["FlButtonHoverBorder"] = "#FFBACCE3",
+        ["FlSelectHoverBorder"] = "#FF9DB8DB",
+        ["FlHoverBorderStrong"] = "#FFA1BCDE",
+        ["FlControlHoverBorder"] = "#FF8EAACD",
+        ["FlSwitchTrackOff"] = "#FFCBD8E8",
         ["FlSwitchThumbOff"] = "#FFFFFFFF",
-        ["FlMenuHover"] = "#FFE8EEF5",
+        ["FlMenuHover"] = "#FFE8F1FC",
         ["FlPopup"] = "#FFFFFFFF",
-        ["FlPopupBorder"] = "#FFCBD6E3",
-        ["FlAccentFocus"] = "#80D94D16",
-        ["FlUpdateButton"] = "#FF16A36F",
-        ["FlTopButton"] = "#FFE8EEF5",
-        ["FlNavSelected"] = "#FFFFEEE2",
-        ["FlNavHover"] = "#FFF0F4F8",
-        ["FlSidebarBorder"] = "#FFDFE7F0",
-        ["FlChromeText"] = "#FF758396",
-        ["FlHeroBorder"] = "#FFF2D6C2",
-        ["FlBadgeBg"] = "#FFEFF3F7",
-        ["FlPillBg"] = "#FFF1F4F8",
-        ["FlPowerHalo"] = "#24FF6A2A",
-        ["FlPowerRing"] = "#40FF7A3D",
-        ["FlActiveCard"] = "#FFFFF4EA",
-        ["FlProtocolBadgeBg"] = "#FFEDF2F7",
+        ["FlPopupBorder"] = "#FFD1DEEF",
+        ["FlAccentFocus"] = "#991F63D6",
+        ["FlUpdateButton"] = "#FF149C7B",
+        ["FlTopButton"] = "#FFEAF1FA",
+        ["FlNavSelected"] = "#FFE3EEFF",
+        ["FlNavHover"] = "#FFF0F5FC",
+        ["FlSidebarBorder"] = "#FFDCE6F3",
+        ["FlChromeText"] = "#FF7689A1",
+        ["FlHeroBorder"] = "#FFCFDDF1",
+        ["FlBadgeBg"] = "#FFE8F0FB",
+        ["FlPillBg"] = "#FFF0F5FC",
+        ["FlPowerHalo"] = "#26FF6A2A",
+        ["FlPowerRing"] = "#55FF7A3D",
+        ["FlActiveCard"] = "#FFEAF3FF",
+        ["FlProtocolBadgeBg"] = "#FFEAF1FA",
         ["FlWebBg"] = "#FFFFFFFF",
-        ["FlTooltipBorder"] = "#FFCBD6E3",
+        ["FlTooltipBorder"] = "#FFD1DEEF",
         ["FlToastBg"] = "#FFFFFFFF",
-        ["FlToastBorder"] = "#FFCBD6E3",
-        ["FlRunningBadgeBg"] = "#FFE3F5ED",
-        ["FlStoppedText"] = "#FF64748B",
-        ["FlStoppedBadgeBg"] = "#FFEDF1F5"
+        ["FlToastBorder"] = "#FFD1DEEF",
+        ["FlRunningBadgeBg"] = "#FFDFF6EE",
+        ["FlStoppedText"] = "#FF6B7E96",
+        ["FlStoppedBadgeBg"] = "#FFEDF2F8"
     };
 
     private static readonly IReadOnlyDictionary<string, string> DarkColors = new Dictionary<string, string>
     {
         ["FlHeroStartColor"] = "#FF241C19",
-        ["FlHeroEndColor"] = "#FF17191D"
+        ["FlHeroMidColor"] = "#FF1E1B1B",
+        ["FlHeroEndColor"] = "#FF17191D",
+        ["FlBackdropStartColor"] = "#FF0D0F11",
+        ["FlBackdropEndColor"] = "#FF121417"
     };
 
     private static readonly IReadOnlyDictionary<string, string> LightColors = new Dictionary<string, string>
     {
-        ["FlHeroStartColor"] = "#FFFFF7F0",
-        ["FlHeroEndColor"] = "#FFFFFFFF"
+        ["FlHeroStartColor"] = "#FFE6F1FF",
+        ["FlHeroMidColor"] = "#FFEFF6FF",
+        ["FlHeroEndColor"] = "#FFFAFCFF",
+        ["FlBackdropStartColor"] = "#FFF9FBFF",
+        ["FlBackdropEndColor"] = "#FFE8F1FB"
     };
 
     public static void Initialize()
@@ -190,7 +200,6 @@ internal static class ThemeManager
 
     private static void OnSystemPreferenceChanged(object? sender, UserPreferenceChangedEventArgs e)
     {
-        // Theme broadcasts arrive under different categories across Windows builds; any change rechecks the registry value.
         var app = Application.Current;
         if (app == null) return;
         _ = app.Dispatcher.BeginInvoke(new Action(RefreshIfFollowingSystem));

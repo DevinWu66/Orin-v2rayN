@@ -4,11 +4,6 @@
     xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
     xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
     Background="Transparent" FontFamily="Microsoft YaHei UI, Segoe UI">
-  <UserControl.Resources>
-    <ResourceDictionary>
-    </ResourceDictionary>
-  </UserControl.Resources>
-
   <Grid>
     <Grid.RowDefinitions>
       <RowDefinition Height="Auto"/>
@@ -17,7 +12,7 @@
 
     <TextBlock Grid.Row="0" Style="{StaticResource FlTitle}" Text="IP查询" Margin="0,0,0,20"/>
 
-    <Border Grid.Row="1" Style="{StaticResource FlCardStyle}" Padding="6" CornerRadius="22" Background="{DynamicResource FlWebBg}" ClipToBounds="True">
+    <Border Grid.Row="1" Style="{StaticResource FlCardStyle}" Padding="8" CornerRadius="24" BorderBrush="{DynamicResource FlBorder}" Background="{DynamicResource FlWebBg}" ClipToBounds="True">
       <Grid>
         <wv2:WebView2 x:Name="Browser" Visibility="Collapsed" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Focusable="True"/>
 

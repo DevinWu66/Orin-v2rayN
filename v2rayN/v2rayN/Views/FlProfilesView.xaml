@@ -3,6 +3,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
     xmlns:conv="clr-namespace:v2rayN.Converters"
+    xmlns:motion="clr-namespace:v2rayN.Common"
     Background="Transparent" FontFamily="Microsoft YaHei UI, Segoe UI">
   <UserControl.Resources>
     <ResourceDictionary>
@@ -16,7 +17,7 @@
         <Setter Property="Template">
           <Setter.Value>
             <ControlTemplate TargetType="ListBoxItem">
-              <Border x:Name="bd" Background="{DynamicResource FlCard}" BorderBrush="{DynamicResource FlBorder}" BorderThickness="1" CornerRadius="14" Padding="14,6">
+              <Border x:Name="bd" Background="{DynamicResource FlInput}" BorderBrush="{DynamicResource FlBorderSoft}" BorderThickness="1" CornerRadius="14" Padding="14,6">
                 <ContentPresenter/>
               </Border>
               <ControlTemplate.Triggers>
@@ -36,41 +37,34 @@
     </ResourceDictionary>
   </UserControl.Resources>
 
-  <Grid>
-    <Grid.RowDefinitions>
-      <RowDefinition Height="Auto"/>
-      <RowDefinition Height="Auto"/>
-      <RowDefinition Height="*"/>
-    </Grid.RowDefinitions>
+  <Grid x:Name="profilesRoot" ClipToBounds="True">
+    <Grid x:Name="profilesContent" RenderTransformOrigin="0.5,0.5" motion:FlStagger.Enabled="False">
+      <Grid.RenderTransform><ScaleTransform x:Name="profilesContentScale" ScaleX="1" ScaleY="1"/></Grid.RenderTransform>
+      <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
 
-    <TextBlock Grid.Row="0" Style="{StaticResource FlTitle}" Text="代理" Margin="0,0,0,20"/>
+      <TextBlock Grid.Row="0" Style="{StaticResource FlTitle}" Text="代理" Margin="0,0,0,20"/>
 
-    <Border Grid.Row="1" Style="{StaticResource FlCardStyle}" Padding="20" Margin="0,0,0,16">
+    <Border Grid.Row="1" Style="{StaticResource FlCardStyle}" Padding="20" Margin="0,0,0,18">
       <StackPanel>
         <DockPanel LastChildFill="False">
           <StackPanel Orientation="Horizontal" DockPanel.Dock="Left">
-            <TextBlock Text="订阅分组" Style="{StaticResource FlLabel}" VerticalAlignment="Center" Margin="2,0,12,0"/>
+            <TextBlock Text="订阅分组" Foreground="{DynamicResource FlMuted}" FontSize="12" VerticalAlignment="Center" Margin="2,0,12,0"/>
             <ListBox x:Name="lstGroups" ItemsSource="{Binding Profiles.SubItems}" SelectedItem="{Binding Profiles.SelectedSub, Mode=TwoWay}" Background="Transparent" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled" ItemContainerStyle="{StaticResource ChipItem}">
-              <ListBox.ItemsPanel>
-                <ItemsPanelTemplate><StackPanel Orientation="Horizontal"/></ItemsPanelTemplate>
-              </ListBox.ItemsPanel>
-              <ListBox.ItemTemplate>
-                <DataTemplate><TextBlock Text="{Binding Remarks}" FontSize="12.5"/></DataTemplate>
-              </ListBox.ItemTemplate>
+              <ListBox.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal"/></ItemsPanelTemplate></ListBox.ItemsPanel>
+              <ListBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding Remarks}" FontSize="12.5"/></DataTemplate></ListBox.ItemTemplate>
             </ListBox>
             <Button Style="{StaticResource FlButton}" Padding="12,6" Margin="4,0,0,0" Click="AddSub_Click" Content="＋ 添加" ToolTip="添加订阅"/>
             <Button Style="{StaticResource FlButton}" Padding="12,6" Margin="8,0,0,0" Click="EditSub_Click" Content="编辑" ToolTip="编辑当前订阅"/>
           </StackPanel>
           <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
-            <Grid Width="220" Margin="12,0,0,0">
-              <TextBox x:Name="txtSearch" Style="{StaticResource FlInputBox}" Text="{Binding Profiles.ServerFilter, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" KeyDown="Search_KeyDown" ToolTip="按名称、地址、协议过滤节点"/>
-              <TextBlock Text="搜索节点…" Foreground="{DynamicResource FlMuted}" FontSize="12.5" Margin="16,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False">
+            <Grid Width="232" Margin="12,0,0,0">
+              <TextBox x:Name="txtSearch" Style="{StaticResource FlInputBox}" Padding="36,9,12,9" Text="{Binding Profiles.ServerFilter, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" KeyDown="Search_KeyDown" ToolTip="按名称、地址、协议过滤节点"/>
+              <materialDesign:PackIcon Kind="Magnify" Width="17" Height="17" Foreground="{DynamicResource FlMuted}" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="14,0,0,0" IsHitTestVisible="False"/>
+              <TextBlock Text="搜索节点…" Foreground="{DynamicResource FlMuted}" FontSize="12.5" Margin="38,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False">
                 <TextBlock.Style>
                   <Style TargetType="TextBlock">
                     <Setter Property="Visibility" Value="Collapsed"/>
-                    <Style.Triggers>
-                      <DataTrigger Binding="{Binding Text, ElementName=txtSearch}" Value=""><Setter Property="Visibility" Value="Visible"/></DataTrigger>
-                    </Style.Triggers>
+                    <Style.Triggers><DataTrigger Binding="{Binding Text, ElementName=txtSearch}" Value=""><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers>
                   </Style>
                 </TextBlock.Style>
               </TextBlock>
@@ -78,12 +72,10 @@
           </StackPanel>
         </DockPanel>
 
-        <WrapPanel Margin="0,14,0,0">
+        <WrapPanel Margin="0,15,0,0" motion:FlStagger.Enabled="True" motion:FlStagger.Interval="24">
           <Button Style="{StaticResource FlPrimaryButton}" Margin="0,0,8,0" Padding="16,8" Click="UpdateSub_Click">
             <StackPanel Orientation="Horizontal">
-              <materialDesign:PackIcon Kind="Download" Width="14" Height="14" VerticalAlignment="Center">
-                <materialDesign:PackIcon.RenderTransform><TranslateTransform Y="-1"/></materialDesign:PackIcon.RenderTransform>
-              </materialDesign:PackIcon>
+              <materialDesign:PackIcon Kind="Download" Width="14" Height="14" VerticalAlignment="Center"><materialDesign:PackIcon.RenderTransform><TranslateTransform Y="-1"/></materialDesign:PackIcon.RenderTransform></materialDesign:PackIcon>
               <TextBlock Text="更新订阅" VerticalAlignment="Center" Margin="7,-1,0,0"/>
             </StackPanel>
           </Button>
@@ -97,86 +89,179 @@
       </StackPanel>
     </Border>
 
-    <Grid Grid.Row="2">
-      <ScrollViewer VerticalScrollBarVisibility="Hidden" HorizontalScrollBarVisibility="Disabled">
-        <ItemsControl ItemsSource="{Binding Profiles.ProfileItems}" Margin="0,0,0,12">
-          <ItemsControl.ItemsPanel>
-            <ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate>
-          </ItemsControl.ItemsPanel>
-          <ItemsControl.ItemTemplate>
-            <DataTemplate>
-              <Border Width="306" Height="148" Margin="0,0,16,16" CornerRadius="18" Cursor="Hand" MouseLeftButtonUp="Card_Click">
-                <Border.Style>
-                  <Style TargetType="Border">
-                    <Setter Property="Background" Value="{DynamicResource FlCard}"/>
-                    <Setter Property="BorderBrush" Value="{DynamicResource FlBorderSoft}"/>
-                    <Setter Property="BorderThickness" Value="1"/>
-                    <Style.Triggers>
-                      <DataTrigger Binding="{Binding IsActive}" Value="True">
-                        <Setter Property="Background" Value="{DynamicResource FlActiveCard}"/>
-                        <Setter Property="BorderBrush" Value="{DynamicResource FlAccent}"/>
-                        <Setter Property="BorderThickness" Value="1.5"/>
-                      </DataTrigger>
-                      <Trigger Property="IsMouseOver" Value="True">
-                        <Setter Property="Background" Value="{DynamicResource FlCardHover}"/>
-                      </Trigger>
-                    </Style.Triggers>
-                  </Style>
-                </Border.Style>
-                <Border.ContextMenu>
-                  <ContextMenu DataContext="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource Self}}">
-                    <MenuItem Header="设为当前节点" Click="CtxSetDefault_Click"/>
-                    <MenuItem Header="编辑节点…" Click="CtxEdit_Click"/>
-                    <Separator/>
-                    <MenuItem Header="复制节点" Click="CtxCopy_Click"/>
-                    <MenuItem Header="分享节点…" Click="CtxShare_Click"/>
-                    <MenuItem Header="导出客户端配置…" Click="CtxExport_Click"/>
-                    <Separator/>
-                    <MenuItem Header="置顶" Click="CtxTop_Click"/>
-                    <MenuItem Header="上移" Click="CtxUp_Click"/>
-                    <MenuItem Header="下移" Click="CtxDown_Click"/>
-                    <MenuItem Header="置底" Click="CtxBottom_Click"/>
-                    <Separator/>
-                    <MenuItem Header="删除节点" Click="CtxDelete_Click"/>
-                  </ContextMenu>
-                </Border.ContextMenu>
+    <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Hidden" HorizontalScrollBarVisibility="Disabled">
+      <ItemsControl ItemsSource="{Binding Profiles.ProfileItems}" Margin="0,0,0,12" motion:FlStagger.Enabled="True" motion:FlStagger.Interval="38">
+        <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate>
+          <DataTemplate>
+            <Border Width="308" Height="154" Margin="0,0,16,16" CornerRadius="22" Cursor="Hand" MouseLeftButtonUp="Card_Click" motion:FlCardMotion.Enabled="True">
+              <Border.Style>
+                <Style TargetType="Border">
+                  <Setter Property="Background" Value="{DynamicResource FlCard}"/>
+                  <Setter Property="BorderBrush" Value="{DynamicResource FlBorderSoft}"/>
+                  <Setter Property="BorderThickness" Value="1"/>
+                  <Style.Triggers>
+                    <DataTrigger Binding="{Binding IsActive}" Value="True">
+                      <Setter Property="Background" Value="{DynamicResource FlActiveCard}"/>
+                      <Setter Property="BorderBrush" Value="{DynamicResource FlAccent}"/>
+                      <Setter Property="BorderThickness" Value="1.5"/>
+                    </DataTrigger>
+                    <Trigger Property="IsMouseOver" Value="True">
+                      <Setter Property="Background" Value="{DynamicResource FlCardHover}"/>
+                    </Trigger>
+                  </Style.Triggers>
+                </Style>
+              </Border.Style>
+              <Border.ContextMenu>
+                <ContextMenu DataContext="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource Self}}">
+                  <MenuItem Header="设为当前节点" Click="CtxSetDefault_Click"/>
+                  <MenuItem Header="编辑节点…" Click="CtxEdit_Click"/>
+                  <Separator/>
+                  <MenuItem Header="复制节点" Click="CtxCopy_Click"/>
+                  <MenuItem Header="分享节点…" Click="CtxShare_Click"/>
+                  <MenuItem Header="导出客户端配置…" Click="CtxExport_Click"/>
+                  <Separator/>
+                  <MenuItem Header="置顶" Click="CtxTop_Click"/>
+                  <MenuItem Header="上移" Click="CtxUp_Click"/>
+                  <MenuItem Header="下移" Click="CtxDown_Click"/>
+                  <MenuItem Header="置底" Click="CtxBottom_Click"/>
+                  <Separator/>
+                  <MenuItem Header="删除节点" Click="CtxDelete_Click"/>
+                </ContextMenu>
+              </Border.ContextMenu>
 
-                <Grid Margin="18,16,18,16">
-                  <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="*"/>
-                    <RowDefinition Height="Auto"/>
-                  </Grid.RowDefinitions>
-
-                  <DockPanel Grid.Row="0" LastChildFill="False">
-                    <Border Background="{DynamicResource FlProtocolBadgeBg}" CornerRadius="8" Padding="9,3" DockPanel.Dock="Left">
-                      <TextBlock Text="{Binding ConfigType}" Foreground="{DynamicResource FlSubText}" FontSize="11.5"/>
-                    </Border>
-                    <Border Background="{DynamicResource FlAccent}" CornerRadius="9" Padding="8,3" DockPanel.Dock="Right" Visibility="{Binding IsActive, Converter={StaticResource BoolToVis}}">
+              <Grid Margin="20,17,20,16">
+                <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                <DockPanel Grid.Row="0" LastChildFill="False">
+                  <Border Background="{DynamicResource FlProtocolBadgeBg}" CornerRadius="9" Padding="10,4" DockPanel.Dock="Left">
+                    <TextBlock Text="{Binding ConfigType}" Foreground="{DynamicResource FlSubText}" FontSize="11.5" FontWeight="SemiBold"/>
+                  </Border>
+                  <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+                    <Border Background="{DynamicResource FlAccent}" CornerRadius="10" Padding="9,4" VerticalAlignment="Center" Visibility="{Binding IsActive, Converter={StaticResource BoolToVis}}">
                       <StackPanel Orientation="Horizontal">
-                        <materialDesign:PackIcon Kind="Check" Width="11" Height="11" Foreground="White" VerticalAlignment="Center" Margin="0,-1,3,0"/>
-                        <TextBlock Text="当前" Foreground="White" FontSize="11" FontWeight="Bold" VerticalAlignment="Center"/>
+                        <materialDesign:PackIcon Kind="Check" Width="11" Height="11" Foreground="{DynamicResource FlOnAccent}" VerticalAlignment="Center" Margin="0,-1,3,0"/>
+                        <TextBlock Text="当前" Foreground="{DynamicResource FlOnAccent}" FontSize="11" FontWeight="Bold" VerticalAlignment="Center"/>
                       </StackPanel>
                     </Border>
-                  </DockPanel>
+                    <Button Style="{StaticResource FlRoundButton}" Width="27" Height="27" Margin="7,0,0,0" Background="{DynamicResource FlPillBg}" ToolTip="查看节点详情" AutomationProperties.Name="查看节点详情" Click="CardDetail_Click">
+                      <materialDesign:PackIcon Kind="ArrowRight" Width="14" Height="14" Foreground="{DynamicResource FlSubText}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Button>
+                  </StackPanel>
+                </DockPanel>
 
-                  <TextBlock Grid.Row="1" Text="{Binding Remarks}" ToolTip="{Binding Remarks}" Foreground="{DynamicResource FlText}" FontSize="16.5" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" Margin="0,8,0,0" VerticalAlignment="Center"/>
+                <TextBlock Grid.Row="1" Text="{Binding Remarks}" ToolTip="{Binding Remarks}" Foreground="{DynamicResource FlText}" FontSize="17" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" Margin="0,8,0,0" VerticalAlignment="Center"/>
 
-                  <DockPanel Grid.Row="2" LastChildFill="False">
-                    <TextBlock Text="{Binding Address}" Foreground="{DynamicResource FlMuted}" FontSize="11.5" MaxWidth="172" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" DockPanel.Dock="Left"/>
-                    <Border Background="{DynamicResource FlPillBg}" CornerRadius="10" Padding="9,4" DockPanel.Dock="Right">
-                      <StackPanel Orientation="Horizontal">
-                        <materialDesign:PackIcon Kind="LightningBolt" Width="12" Height="12" Foreground="{DynamicResource FlAccent}" VerticalAlignment="Center" Margin="0,-1,5,0"/>
-                        <TextBlock Text="{Binding DelayVal, TargetNullValue=未测试}" Foreground="{Binding Delay, Converter={StaticResource DelayColor}}" FontSize="11.5" FontWeight="SemiBold" VerticalAlignment="Center"/>
-                      </StackPanel>
-                    </Border>
-                  </DockPanel>
-                </Grid>
-              </Border>
-            </DataTemplate>
-          </ItemsControl.ItemTemplate>
-        </ItemsControl>
+                <DockPanel Grid.Row="2" LastChildFill="False">
+                  <TextBlock Text="{Binding Address}" Foreground="{DynamicResource FlMuted}" FontSize="11.5" MaxWidth="176" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" DockPanel.Dock="Left"/>
+                  <Border Background="{DynamicResource FlPillBg}" CornerRadius="10" Padding="10,4" DockPanel.Dock="Right">
+                    <StackPanel Orientation="Horizontal">
+                      <materialDesign:PackIcon Kind="LightningBolt" Width="12" Height="12" Foreground="{DynamicResource FlAccent}" VerticalAlignment="Center" Margin="0,-1,5,0"/>
+                      <TextBlock Text="{Binding DelayVal, TargetNullValue=未测试}" Foreground="{Binding Delay, Converter={StaticResource DelayColor}}" FontSize="11.5" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                    </StackPanel>
+                  </Border>
+                </DockPanel>
+              </Grid>
+            </Border>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
       </ScrollViewer>
+    </Grid>
+
+    <!-- Shared-element destination: a velocity-snapping, rubber-banding bottom sheet. -->
+    <Grid x:Name="nodeSheetOverlay" Visibility="Collapsed" Panel.ZIndex="80" ClipToBounds="True">
+      <Border x:Name="nodeSheetBackdrop" Background="#B8071424" Opacity="0" MouseLeftButtonDown="NodeSheetBackdrop_MouseDown"/>
+      <Border x:Name="nodeDetailSheet" Width="600" Height="580" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,16" CornerRadius="28" Background="{DynamicResource FlPopup}" BorderBrush="{DynamicResource FlBorder}" BorderThickness="1" ClipToBounds="True" RenderTransformOrigin="0.5,0.5">
+        <Border.Effect><DropShadowEffect BlurRadius="38" ShadowDepth="12" Direction="270" Opacity="0.34" Color="#FF000000"/></Border.Effect>
+        <Border.RenderTransform>
+          <TransformGroup>
+            <ScaleTransform x:Name="nodeSheetScale" ScaleX="1" ScaleY="1"/>
+            <TranslateTransform x:Name="nodeSheetTranslate" X="0" Y="0"/>
+          </TransformGroup>
+        </Border.RenderTransform>
+        <Grid x:Name="nodeSheetContent" Opacity="1">
+          <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+
+          <StackPanel x:Name="nodeSheetDragArea" Grid.Row="0" Background="Transparent" Cursor="SizeNS" MouseLeftButtonDown="NodeSheet_MouseDown" MouseMove="NodeSheet_MouseMove" MouseLeftButtonUp="NodeSheet_MouseUp" LostMouseCapture="NodeSheet_LostMouseCapture">
+            <Border Width="46" Height="5" CornerRadius="2.5" Background="{DynamicResource FlBorder}" HorizontalAlignment="Center" Margin="0,13,0,0"/>
+            <Grid Margin="26,15,22,0">
+              <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+              <StackPanel Grid.Column="0">
+                <StackPanel Orientation="Horizontal">
+                  <Border Background="{DynamicResource FlProtocolBadgeBg}" CornerRadius="9" Padding="10,4">
+                    <TextBlock Text="{Binding ConfigType}" Foreground="{DynamicResource FlSubText}" FontSize="11.5" FontWeight="SemiBold"/>
+                  </Border>
+                  <Border Background="{DynamicResource FlAccent}" CornerRadius="9" Padding="9,4" Margin="8,0,0,0">
+                    <StackPanel Orientation="Horizontal">
+                      <materialDesign:PackIcon Kind="CheckCircleOutline" Width="12" Height="12" Foreground="{DynamicResource FlOnAccent}" VerticalAlignment="Center" Margin="0,-1,4,0"/>
+                      <TextBlock Text="节点详情" Foreground="{DynamicResource FlOnAccent}" FontSize="11" FontWeight="Bold" VerticalAlignment="Center"/>
+                    </StackPanel>
+                  </Border>
+                </StackPanel>
+                <TextBlock Text="{Binding Remarks}" Foreground="{DynamicResource FlText}" FontSize="24" FontWeight="Bold" Margin="0,14,0,0" TextWrapping="Wrap" MaxHeight="68" TextTrimming="CharacterEllipsis"/>
+                <TextBlock Text="{Binding Address}" Foreground="{DynamicResource FlMuted}" FontSize="12.5" Margin="0,7,0,0" TextTrimming="CharacterEllipsis"/>
+              </StackPanel>
+              <Button Grid.Column="1" Style="{StaticResource FlRoundButton}" Width="34" Height="34" VerticalAlignment="Top" Background="{DynamicResource FlPillBg}" ToolTip="关闭详情" AutomationProperties.Name="关闭详情" Click="CloseNodeSheet_Click">
+                <materialDesign:PackIcon Kind="Close" Width="16" Height="16" Foreground="{DynamicResource FlSubText}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+              </Button>
+            </Grid>
+            <Border Height="1" Background="{DynamicResource FlBorderSoft}" Margin="26,16,26,0"/>
+          </StackPanel>
+
+          <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Margin="26,16,26,20">
+            <StackPanel>
+              <UniformGrid Columns="3">
+                <Border Background="{DynamicResource FlInput}" CornerRadius="16" Padding="15,13" Margin="0,0,10,0">
+                  <StackPanel>
+                    <TextBlock Text="延迟" Foreground="{DynamicResource FlMuted}" FontSize="11.5"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                      <materialDesign:PackIcon Kind="LightningBolt" Width="15" Height="15" Foreground="{DynamicResource FlAccent}" VerticalAlignment="Center" Margin="0,-1,5,0"/>
+                      <TextBlock Text="{Binding DelayVal, TargetNullValue=未测试}" Foreground="{Binding Delay, Converter={StaticResource DelayColor}}" FontSize="17" FontWeight="Bold" VerticalAlignment="Center"/>
+                    </StackPanel>
+                  </StackPanel>
+                </Border>
+                <Border Background="{DynamicResource FlInput}" CornerRadius="16" Padding="15,13" Margin="0,0,10,0">
+                  <StackPanel>
+                    <TextBlock Text="状态" Foreground="{DynamicResource FlMuted}" FontSize="11.5"/>
+                    <TextBlock Margin="0,8,0,0" FontSize="16" FontWeight="SemiBold">
+                      <TextBlock.Style>
+                        <Style TargetType="TextBlock">
+                          <Setter Property="Foreground" Value="{DynamicResource FlSubText}"/>
+                          <Setter Property="Text" Value="备用节点"/>
+                          <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsActive}" Value="True"><Setter Property="Foreground" Value="{DynamicResource FlAccent}"/><Setter Property="Text" Value="当前节点"/></DataTrigger>
+                          </Style.Triggers>
+                        </Style>
+                      </TextBlock.Style>
+                    </TextBlock>
+                  </StackPanel>
+                </Border>
+                <Border Background="{DynamicResource FlInput}" CornerRadius="16" Padding="15,13">
+                  <StackPanel>
+                    <TextBlock Text="协议" Foreground="{DynamicResource FlMuted}" FontSize="11.5"/>
+                    <TextBlock Text="{Binding ConfigType}" Foreground="{DynamicResource FlText}" FontSize="16" FontWeight="SemiBold" Margin="0,8,0,0" TextTrimming="CharacterEllipsis"/>
+                  </StackPanel>
+                </Border>
+              </UniformGrid>
+
+              <Border Background="{DynamicResource FlInput}" CornerRadius="18" Padding="18,15" Margin="0,14,0,0">
+                <StackPanel>
+                  <TextBlock Text="服务器地址" Foreground="{DynamicResource FlMuted}" FontSize="11.5"/>
+                  <TextBlock Text="{Binding Address}" Foreground="{DynamicResource FlText}" FontSize="15" FontWeight="SemiBold" Margin="0,8,0,0" TextWrapping="Wrap"/>
+                </StackPanel>
+              </Border>
+              <Border Background="{DynamicResource FlInput}" CornerRadius="18" Padding="18,15" Margin="0,12,0,0">
+                <StackPanel>
+                  <TextBlock Text="节点别名" Foreground="{DynamicResource FlMuted}" FontSize="11.5"/>
+                  <TextBlock Text="{Binding Remarks}" Foreground="{DynamicResource FlText}" FontSize="15" FontWeight="SemiBold" Margin="0,8,0,0" TextWrapping="Wrap"/>
+                </StackPanel>
+              </Border>
+
+            </StackPanel>
+          </ScrollViewer>
+        </Grid>
+      </Border>
+
     </Grid>
   </Grid>
 </UserControl>

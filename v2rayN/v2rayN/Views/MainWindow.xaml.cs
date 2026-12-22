@@ -1,5 +1,7 @@
+using System.Diagnostics;
 using System.Windows.Controls;
 using System.Windows.Media;
+using System.Windows.Threading;
 using MaterialDesignThemes.Wpf;
 using v2rayN.Base;
 using v2rayN.Manager;
@@ -8,6 +10,12 @@ namespace v2rayN.Views;
 
 public partial class MainWindow
 {
+    // Ambient aurora runs at ~24 fps: it is low-frequency light, so 60 fps adds cost without visible benefit.
+    private DispatcherTimer? _ambientTimer;
+    private readonly Stopwatch _ambientClock = Stopwatch.StartNew();
+    private double _ambientLastSeconds;
+    private double _ambientT;
+
     private static Config _config;
     private readonly SingleReplaceableDisposable _layoutBindingsDisposable = new();
     private CheckUpdateView? _checkUpdateView;
@@ -96,18 +104,54 @@ public partial class MainWindow
         });
 
         Title = $"Orin-v2rayN  {Utils.GetVersion()} - {(Utils.IsAdministrator() ? ResUI.RunAsAdmin : ResUI.NotRunAsAdmin)}";
+        Activated += (_, _) => StartAmbientFlow();
+        Deactivated += (_, _) => StopAmbientFlow();
+        IsVisibleChanged += (_, _) => { if (IsVisible && IsActive) StartAmbientFlow(); else StopAmbientFlow(); };
+        Closed += (_, _) => StopAmbientFlow();
+        Loaded += (_, _) => { if (IsVisible && IsActive) StartAmbientFlow(); };
         if (_config.UiItem.AutoHideStartup) WindowState = WindowState.Minimized;
-        if (!_config.GuiItem.EnableHWA) RenderOptions.ProcessRenderMode = RenderMode.SoftwareOnly;
+        // Orin uses WPF default hardware rendering for fluid motion on the modern UI.
         WindowsManager.Instance.RegisterGlobalHotkey(_config, OnHotkeyHandler, null);
+    }
+
+    private void StartAmbientFlow()
+    {
+        if (_ambientTimer != null) return;
+        _ambientLastSeconds = _ambientClock.Elapsed.TotalSeconds;
+        _ambientTimer = new DispatcherTimer(DispatcherPriority.Background) { Interval = TimeSpan.FromMilliseconds(42) };
+        _ambientTimer.Tick += OnAmbientTick;
+        _ambientTimer.Start();
+    }
+
+    private void StopAmbientFlow()
+    {
+        if (_ambientTimer == null) return;
+        _ambientTimer.Stop();
+        _ambientTimer.Tick -= OnAmbientTick;
+        _ambientTimer = null;
+    }
+
+    private void OnAmbientTick(object? sender, EventArgs e)
+    {
+        if (!IsVisible || WindowState == WindowState.Minimized) return;
+        var now = _ambientClock.Elapsed.TotalSeconds;
+        var dt = Math.Clamp(now - _ambientLastSeconds, 0.0, 0.1);
+        _ambientLastSeconds = now;
+        _ambientT += dt;
+        // Smooth opposing Lissajous paths sweep both glows across the whole window, including under the translucent sidebar.
+        OrbATranslate.X = 1120.0 * (0.5 - 0.5 * Math.Cos(_ambientT * 2 * Math.PI / 16.0));
+        OrbATranslate.Y = 620.0 * (0.5 - 0.5 * Math.Cos(_ambientT * 2 * Math.PI / 19.0));
+        OrbBTranslate.X = -820.0 * (0.5 - 0.5 * Math.Cos(_ambientT * 2 * Math.PI / 14.0));
+        OrbBTranslate.Y = -590.0 * (0.5 - 0.5 * Math.Cos(_ambientT * 2 * Math.PI / 17.0));
     }
 
     private sealed class TrayColorTable : System.Windows.Forms.ProfessionalColorTable
     {
         private static System.Drawing.Color Bg => ThemeManager.IsDark ? System.Drawing.Color.FromArgb(26, 29, 33) : System.Drawing.Color.White;
-        private static System.Drawing.Color Hover => ThemeManager.IsDark ? System.Drawing.Color.FromArgb(43, 48, 56) : System.Drawing.Color.FromArgb(232, 238, 245);
-        private static System.Drawing.Color Border => ThemeManager.IsDark ? System.Drawing.Color.FromArgb(58, 64, 74) : System.Drawing.Color.FromArgb(203, 214, 227);
+        private static System.Drawing.Color Hover => ThemeManager.IsDark ? System.Drawing.Color.FromArgb(43, 48, 56) : System.Drawing.Color.FromArgb(232, 241, 251);
+        private static System.Drawing.Color Border => ThemeManager.IsDark ? System.Drawing.Color.FromArgb(58, 64, 74) : System.Drawing.Color.FromArgb(209, 222, 239);
         public override System.Drawing.Color MenuBorder => Border;
-        public override System.Drawing.Color MenuItemBorder => ThemeManager.IsDark ? System.Drawing.Color.FromArgb(255, 106, 42) : System.Drawing.Color.FromArgb(217, 77, 22);
+        public override System.Drawing.Color MenuItemBorder => ThemeManager.IsDark ? System.Drawing.Color.FromArgb(255, 138, 96) : System.Drawing.Color.FromArgb(31, 99, 214);
         public override System.Drawing.Color MenuItemSelected => Hover;
         public override System.Drawing.Color MenuItemSelectedGradientBegin => Hover;
         public override System.Drawing.Color MenuItemSelectedGradientEnd => Hover;
@@ -130,7 +174,7 @@ public partial class MainWindow
             {
                 Renderer = new System.Windows.Forms.ToolStripProfessionalRenderer(new TrayColorTable()),
                 BackColor = ThemeManager.IsDark ? System.Drawing.Color.FromArgb(26, 29, 33) : System.Drawing.Color.White,
-                ForeColor = ThemeManager.IsDark ? System.Drawing.Color.FromArgb(244, 245, 247) : System.Drawing.Color.FromArgb(24, 34, 48),
+                ForeColor = ThemeManager.IsDark ? System.Drawing.Color.FromArgb(244, 245, 247) : System.Drawing.Color.FromArgb(21, 34, 56),
                 ShowImageMargin = false,
                 ShowCheckMargin = true,
                 Font = new System.Drawing.Font("Microsoft YaHei UI", 9F),
@@ -163,9 +207,9 @@ public partial class MainWindow
         var dark = ThemeManager.IsDark;
         var bg = dark ? System.Drawing.Color.FromArgb(26, 29, 33) : System.Drawing.Color.White;
         menu.BackColor = bg;
-        var fg = dark ? System.Drawing.Color.FromArgb(244, 245, 247) : System.Drawing.Color.FromArgb(24, 34, 48);
+        var fg = dark ? System.Drawing.Color.FromArgb(244, 245, 247) : System.Drawing.Color.FromArgb(21, 34, 56);
         menu.ForeColor = fg;
-        var accent = dark ? System.Drawing.Color.FromArgb(255, 138, 96) : System.Drawing.Color.FromArgb(217, 77, 22);
+        var accent = dark ? System.Drawing.Color.FromArgb(255, 138, 96) : System.Drawing.Color.FromArgb(31, 99, 214);
         System.Windows.Forms.ToolStripMenuItem Make(string text, EventHandler? click = null, bool bold = false, bool danger = false, bool? check = null)
         {
             var it = new System.Windows.Forms.ToolStripMenuItem(text)
